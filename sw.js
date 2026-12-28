@@ -1,5 +1,5 @@
 // Primero internet; si no hay, lo último guardado. Así la heladera y las recetas abren sin conexión.
-const CAJA = 'que-cocino-2';
+const CAJA = 'que-cocino-3';
 const ARCHIVOS = ['./', 'estilo.css', 'manifest.webmanifest', 'fuentes/caprasimo.woff2', 'fuentes/karla.woff2', 'img/icono-192.png',
   ...['app', 'cocinar', 'config', 'datos', 'dibujos', 'ingredientes', 'instalar', 'intro', 'logica', 'recetas', 'reloj', 'util'].map((a) => `js/${a}.js`)];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then((c) => c.addAll(ARCHIVOS))); });

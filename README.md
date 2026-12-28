@@ -8,7 +8,7 @@ En https://supabase.com/dashboard, proyecto `gulaagxuttempjupbfli`, el mismo de 
 
 1. **Base de datos.** *SQL Editor* → pegar todo `base.sql` → *Run*.
 2. **Función.** *Edge Functions* → crear una nueva desde el editor con el nombre `cocina`, borrar el ejemplo, pegar todo `servidor/cocina.ts` y publicarla.
-   - Mirar la URL: tiene que terminar en `/functions/v1/cocina`. Si Supabase le puso otro final, cambiarlo en `SERVIDOR`, en `js/config.js`.
+   - Mirar la URL: hoy termina en `/functions/v1/smooth-api` (el final lo pone Supabase). Si se crea de nuevo y cambia, corregirlo en `SERVIDOR`, en `js/config.js`.
    - En los ajustes de la función, apagar *Verify JWT*. La función controla el código de la cocina por su cuenta.
 3. **Clave de la IA.** Usa el secreto `GEMINI_API_KEY` que ya está cargado para Mi Planta. No hay que hacer nada. Las dos apps comparten el cupo gratis.
 4. **Probar.** En la app, *Menú* → *Probar la conexión*.

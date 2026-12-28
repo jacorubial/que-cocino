@@ -95,13 +95,15 @@ function leerJSON(salida: string) {
 }
 
 // Con esquema devuelve un objeto; sin esquema, texto.
-async function pedirIA(contents: any[], esquema?: unknown): Promise<any> {
+// Si un modelo tarda más que "paciencia", se le pregunta también al siguiente y vale el primero que conteste.
+async function pedirIA(contents: any[], esquema?: unknown, paciencia = 6_000): Promise<any> {
   const clave = Deno.env.get("GEMINI_API_KEY")?.trim();
   if (!clave) throw new Fallo(500, "Falta poner la clave de la IA en el servidor.");
   const limite = Date.now() + PLAZO;
   const fallas: string[] = [];
   const estados: number[] = [];
   const probados = new Set<string>();
+  const corte = new AbortController(); // frena a los que quedaron atrás cuando ya hay respuesta
 
   const intentar = async (modelo: string, formal: boolean) => {
     const cuerpo: any = { systemInstruction: { parts: [{ text: PERSONA }] }, contents };
@@ -120,7 +122,7 @@ async function pedirIA(contents: any[], esquema?: unknown): Promise<any> {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": clave },
         body: JSON.stringify(cuerpo),
-        signal: AbortSignal.timeout(Math.max(1000, Math.min(45_000, limite - Date.now()))),
+        signal: AbortSignal.any([corte.signal, AbortSignal.timeout(Math.max(1000, Math.min(45_000, limite - Date.now())))]),
       });
       const datos = await r.json().catch(() => ({}));
       if (!r.ok) {
@@ -137,23 +139,34 @@ async function pedirIA(contents: any[], esquema?: unknown): Promise<any> {
       anotar(0, "respuesta vacía o cortada " + (datos.candidates?.[0]?.finishReason ?? datos.promptFeedback?.blockReason ?? ""));
     } catch (e) {
       if (e instanceof Fallo) throw e;
-      anotar(0, String(e));
+      if (!corte.signal.aborted) anotar(0, String(e));
     }
     return { estado: 0 };
   };
 
-  const probar = async (modelos: string[]) => {
-    for (const modelo of modelos) {
-      if (probados.has(modelo) || probados.size >= 10 || Date.now() > limite) continue;
+  const probar = (modelos: string[]) => new Promise<any>((listo, mal) => {
+    let andando = 0, reloj: ReturnType<typeof setTimeout> | undefined;
+    const lanzar = async () => {
+      clearTimeout(reloj);
+      const modelo = modelos.find((m) => !probados.has(m));
+      if (!modelo || probados.size >= 10 || Date.now() > limite) { if (!andando) listo(undefined); return; }
       probados.add(modelo);
-      let r = await intentar(modelo, true);
-      if (r.estado === 400 && esquema) r = await intentar(modelo, false); // quizás no acepta el formato: se lo pedimos con palabras
-      if (r.valor) {
+      andando++;
+      reloj = setTimeout(() => { if (andando < 2) lanzar(); }, paciencia);
+      try {
+        let r = await intentar(modelo, true);
+        if (r.estado === 400 && esquema) r = await intentar(modelo, false); // quizás no acepta el formato: se lo pedimos con palabras
+        andando--;
+        if (corte.signal.aborted) return;
+        if (!r.valor) return void lanzar();
         elegido = modelo;
-        return r.valor;
-      }
-    }
-  };
+        clearTimeout(reloj);
+        corte.abort();
+        listo(r.valor);
+      } catch (e) { clearTimeout(reloj); corte.abort(); mal(e); }
+    };
+    lanzar();
+  });
 
   const propios = (Deno.env.get("GEMINI_MODELOS") ?? "").split(",").map((m) => m.trim());
   const valor = (await probar([...propios, elegido, ...MODELOS].filter(Boolean))) ?? (await probar(await modelosDisponibles(clave)));
@@ -261,20 +274,25 @@ async function buscarRecetas(d: any) {
     .flatMap((r) => (r.status === "fulfilled" && r.value?.texto ? [r.value] : []));
   if (!abiertas.length) return { recetas: [], repetidas, quedan };
 
-  const paginas = abiertas.map((p, i) => `=== PÁGINA ${i} ===\nTítulo: ${p.nombre}\n${corta(p.texto, 14000)}`).join("\n\n");
-  const pedido = `Ordená estas páginas de recetas. Devolvé una receta por página, con su número.
+  const ordenar = async (desde: number, hasta: number) => {
+    const paginas = abiertas.slice(desde, hasta).map((p, i) => `=== PÁGINA ${desde + i} ===\nTítulo: ${p.nombre}\n${corta(p.texto, 14000)}`).join("\n\n");
+    const pedido = `Ordená estas páginas de recetas. Devolvé una receta por página, con su número.
 Usá solo lo que dice cada página: no inventes ingredientes. Si falta una cantidad, dejala vacía. Si falta el tiempo, estimalo.
 Contá los pasos con tus palabras, cortos y en orden, para alguien que recién aprende. No te saltees ninguno importante.
 ${veg ? "La receta es para una persona vegetariana: si la página trae una versión vegetariana, usá esa. No adaptes una que no la trae." : "Si la página trae varias versiones, usá la principal."}
 
 ${paginas}`;
-  let ordenadas: any[] = [], sinIA = "";
-  try {
-    ordenadas = (await pedirIA([{ role: "user", parts: [{ text: pedido }] }], RECETAS)).recetas ?? [];
-  } catch (e) {
-    if (!(e instanceof Fallo)) throw e;
-    sinIA = e.message;
-    console.error(e.detalle);
+    return (await pedirIA([{ role: "user", parts: [{ text: pedido }] }], RECETAS, 12_000)).recetas ?? [];
+  };
+  // En dos tandas a la vez: tarda la mitad.
+  let sinIA = "";
+  const tandas = await Promise.allSettled(abiertas.length > 3 ? [ordenar(0, 3), ordenar(3, 6)] : [ordenar(0, 3)]);
+  const ordenadas: any[] = tandas.flatMap((t) => (t.status === "fulfilled" ? t.value : []));
+  for (const t of tandas) {
+    if (t.status === "fulfilled") continue;
+    if (!(t.reason instanceof Fallo)) throw t.reason;
+    sinIA = t.reason.message;
+    console.error(t.reason.detalle);
   }
   const recetas = abiertas.flatMap((p, i) => {
     const comun = { link: p.link, foto: p.foto, sitio: p.sitio };
@@ -304,7 +322,7 @@ async function atender(d: any) {
       { text: `Las fotos muestran una heladera, una alacena, una compra o un ticket. Listá todo lo que se pueda comer o usar para cocinar.
 Contá las unidades cuando se vean. Si algo aparece en varias fotos, ponelo una sola vez. En un ticket, interpretá las abreviaturas y salteá lo que no es comida.
 No inventes lo que no se ve: si dudás de qué es, marcalo como dudoso.` },
-    ] }], ALIMENTOS);
+    ] }], ALIMENTOS, 10_000);
   }
 
   if (d.modo === "buscar") return await buscarRecetas(d);
