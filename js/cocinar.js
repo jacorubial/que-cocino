@@ -17,7 +17,7 @@ function ponerOtro() {
     el('label', {}, 'Para qué', que), el('label', {}, 'Minutos', min), el('div', { className: 'grupo' }, [1, 3, 5, 10, 15, 30].map((m) => boton(String(m), () => (min.value = m), 'ficha'))), el('button', { className: 'principal' }, 'Empezar')));
 }
 
-export function cocinar(r, preguntar) {
+export function cocinar(r, preguntar, { foto, usa }) {
   let n = -1, candado;
   R.abrirAudio();
   const despierta = async () => { try { if (document.visibilityState === 'visible') candado = await navigator.wakeLock?.request('screen'); } catch { /* batería baja o sin permiso */ } };
@@ -31,9 +31,9 @@ export function cocinar(r, preguntar) {
     avance.replaceChildren(...r.pasos.map((_, i) => el('i', { className: i <= n ? 'si' : '' })));
     avance.setAttribute('aria-label', n < 0 ? 'Antes de empezar' : `Paso ${Math.min(n + 1, r.pasos.length)} de ${r.pasos.length}`);
     cuerpo.replaceChildren(...(n < 0
-      ? [el('h2', {}, 'Antes de empezar'), el('p', { className: 'chica' }, 'Poné todo esto a mano:'), el('ul', { className: 'a-mano' }, r.ingredientes.map((i) => el('li', {}, el('label', {}, el('input', { type: 'checkbox' }), el('span', {}, mayus(i.n), i.c && el('small', {}, ' ' + i.c), i.op ? el('small', {}, i.soloCarne ? ' (solo para quien come carne)' : ' (opcional)') : i.esVeggie ? el('small', {}, ' (versión veggie)') : ''))))), r.usaVeggie && el('p', { className: 'chica cuadro' }, 'Versión veggie: ' + r.veggie.como)]
-      : fin ? [el('h2', {}, '¡A comer!'), el('p', {}, `${r.nombre}, listo. Si querés acordarte de algo para la próxima, anotalo en la receta.`)]
-        : [el('h2', {}, `Paso ${n + 1} de ${r.pasos.length}`), el('p', {}, p.t), p.m && boton(`Poner ${p.m === 1 ? '1 minuto' : `${String(p.m).replace('.', ',')} minutos`}`, () => { R.poner(`Paso ${n + 1}`, p.m); aviso('Temporizador en marcha'); }, 'poner')]).filter(Boolean));
+      ? [foto(), el('h2', {}, 'Antes de empezar'), el('p', { className: 'chica' }, 'Poné todo esto a mano:'), el('ul', { className: 'a-mano' }, r.ingredientes.map((i) => el('li', {}, el('label', {}, el('input', { type: 'checkbox' }), el('span', {}, mayus(i.n), i.c && el('small', {}, ' ' + i.c), i.op ? el('small', {}, i.soloCarne ? ' (solo para quien come carne)' : ' (opcional)') : i.esVeggie ? el('small', {}, ' (versión veggie)') : ''))))), r.usaVeggie && el('p', { className: 'chica cuadro' }, 'Versión veggie: ' + r.veggie.como)]
+      : fin ? [foto(), el('h2', {}, '¡A comer!'), el('p', {}, `${r.nombre}, listo. Si querés acordarte de algo para la próxima, anotalo en la receta.`)]
+        : [el('h2', {}, `Paso ${n + 1} de ${r.pasos.length}`), el('p', {}, p.t), p.ojo && el('strong', { className: 'ojo' }, p.ojo), usa[n]?.(), p.m && boton(`Poner ${p.m === 1 ? '1 minuto' : `${String(p.m).replace('.', ',')} minutos`}`, () => { R.poner(`Paso ${n + 1}`, p.m); aviso('Temporizador en marcha'); }, 'poner')]).filter(Boolean));
     pie.replaceChildren(n >= 0 ? boton('Atrás', () => ir(n - 1), 'segundo') : '', fin ? boton('Terminar', () => d.close(), 'principal') : boton(n < 0 ? 'Empezar' : n === r.pasos.length - 1 ? 'Listo' : 'Siguiente', () => ir(n + 1), 'principal'));
   };
   d.append(el('header', {}, el('strong', {}, r.nombre), el('button', { type: 'button', className: 'cerrar', 'aria-label': 'Salir del modo cocina', onclick: () => d.close() }, '×')), avance, relojes, cuerpo,

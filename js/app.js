@@ -1,5 +1,5 @@
 import { RECETAS } from './recetas.js';
-import { CATALOGO, LUGARES, EVITABLES, REEMPLAZOS, buscar, clave, normal } from './ingredientes.js';
+import { CATALOGO, LUGARES, EVITABLES, REEMPLAZOS, buscar, clave, normal, consejoSirve } from './ingredientes.js';
 import * as L from './logica.js';
 import * as D from './datos.js';
 import { dibujo, plato, ICONOS } from './dibujos.js';
@@ -22,18 +22,20 @@ const favorita = (id) => !!D.datos['f:' + id];
 
 const sesion = { comen: D.recuerdo('comen', null), filtros: D.recuerdo('filtros', {}), idea: 'todas', busca: '', masFiltros: false, vistas: {} };
 const comensales = () => { const p = personas(), s = p.filter((x) => sesion.comen?.includes(x.id)); return s.length ? s : p; };
-const mesa = () => L.reunir(comensales());
-const contarMesa = () => comensales().map((p) => `${p.nombre}${p.veg ? ' (vegetariana)' : ''}${p.evita?.length ? ' (' + p.evita.map((e) => EVITABLES[e].toLowerCase()).join(', ') + ')' : ''}`).join(', ');
+const contarMesa = () => comensales().map((p) => `${p.nombre} (${comeAsi(p)})`).join(', ');
+const comeAsi = (p) => [p.vegana ? 'vegana/o' : p.veg && 'vegetariana/o', ...(p.evita ?? []).map((e) => (e === 'g' ? 'celíaca/o, sin TACC' : EVITABLES[e].toLowerCase()))].filter(Boolean).join(', ') || 'come de todo';
 const listaTengo = () => [...tengo().values()].map((i) => i.n + (i.c ? ` (${i.c})` : ''));
 
-// Receta adaptada a quienes comen, con lo que falta. null si no les sirve.
-function mirar(r, m = mesa(), t = tengo(), b = new Set(ajustes().basicos)) {
-  const a = L.adaptar(r, m);
-  if (!a) return null;
-  const c = L.comparar(a, t, b);
-  return { r: a, c, grupo: r.soloLink || r.cruda ? 'web' : L.grupo(c) };
+// Receta adaptada a quienes comen, con lo que falta. null si no le sirve a nadie.
+function mirar(r, gente = comensales(), t = tengo(), b = new Set(ajustes().basicos)) {
+  const q = L.paraQuienes(r, gente);
+  if (!q) return null;
+  const a = q.receta, c = L.comparar(a, t, b);
+  return { r: a, c, si: q.si, no: q.no, grupo: r.soloLink || r.cruda ? 'web' : L.grupo(c) };
 }
-const mirarTodas = (lista) => { const m = mesa(), t = tengo(), b = new Set(ajustes().basicos); return lista.map((r) => mirar(r, m, t, b)).filter(Boolean); };
+const mirarTodas = (lista) => { const g = comensales(), t = tengo(), b = new Set(ajustes().basicos); return lista.map((r) => mirar(r, g, t, b)).filter((x) => x && !(sesion.filtros.juntos && x.no.length)); };
+const nombres = (l) => juntar(l.map((p) => p.nombre));
+const distintos = (g = comensales()) => new Set(g.map(comeAsi)).size > 1;
 
 function agregar(items) {
   const cambios = {};
@@ -56,6 +58,7 @@ let rutaActual = '';
 function mostrar(clase, ...hijos) { app.className = clase; app.replaceChildren(...hijos.flat(9).filter(Boolean)); }
 function encabezado(titulo, bajada, ...acciones) {
   return el('header', { className: 'encabezado' }, el('div', {}, el('h1', {}, titulo), bajada && el('p', {}, bajada)), acciones,
+    el('button', { type: 'button', className: 'redondo perfil', 'aria-label': 'Tu perfil', onclick: miPerfil }, mayus(D.datos['p:' + yo()]?.nombre ?? '')[0]),
     el('a', { href: '#/ajustes', className: 'redondo', 'aria-label': 'Menú', svg: ICONOS.menu }));
 }
 function navegar() {
@@ -86,8 +89,10 @@ const otros = () => personas().filter((p) => p.id !== yo());
 let invitado = null; // { gente, entrar } cuando llega con un link
 const conCarga = async (e, f) => { const b = e.currentTarget; b.disabled = true; try { await f(); } catch (x) { console.error(x); aviso(x.message); } if (b.isConnected) b.disabled = false; };
 const interruptor = (texto, activo, onchange, bajada) => el('label', { className: 'interruptor' }, el('span', {}, texto, bajada && el('small', {}, bajada)), el('input', { type: 'checkbox', role: 'switch', checked: activo, onchange }));
+// Lo que se va contestando al entrar: 1) nombre e invitación, 2) cómo comés. Se pregunta una sola vez.
+const alta = { paso: 1, invitan: false, codigo: '', p: { nombre: '', veg: false, vegana: false, evita: [] } };
 function pantallaBienvenida() {
-  const p = { nombre: '', veg: false, evita: [] };
+  const { p } = alta, cambiar = (c) => { Object.assign(alta, c); pantallaBienvenida(); };
   // Quien ya estaba (cambió de celular o reinstaló) se elige de la lista.
   const conocidos = invitado?.gente ?? personas();
   const entrar = (id, datos) => {
@@ -97,20 +102,27 @@ function pantallaBienvenida() {
     ir('#/');
     if (inv) aviso('Ya estás en la heladera compartida');
   };
-  const listo = () => { if (!p.nombre.trim()) return aviso('Poné tu nombre'); entrar(Date.now().toString(36), { ...p, nombre: p.nombre.trim() }); };
-  const duenos = conocidos.map((x) => x.nombre);
-  const codigo = el('input', { placeholder: 'tomate-olla-canela-123456', autocapitalize: 'none', autocomplete: 'off', 'aria-label': 'Código de la heladera' });
+  const seguir = async () => {
+    p.nombre = p.nombre.trim();
+    if (!p.nombre) return aviso('Poné tu nombre');
+    if (alta.invitan && !invitado) { if (!alta.codigo.trim()) return aviso('Escribí el código o abrí el link que te mandaron'); invitado = await D.mirarCocina(alta.codigo); }
+    cambiar({ paso: 2 }); scrollTo(0, 0);
+  };
+  const casa = invitado && `Te invitaron a la heladera de ${juntar(invitado.gente.map((x) => x.nombre)) || 'tu casa'}.`, si = alta.invitan || !!invitado;
+  const yaEstabas = conocidos.length > 0 && el('div', { className: 'grupo' }, el('span', {}, '¿Ya estabas?'), conocidos.map((x) => ficha(`Soy ${x.nombre}`, false, () => entrar(x.id))));
   mostrar('bienvenida',
     el('div', { className: 'saludo' }, el('div', { className: 'verduras', svg: ['tomate', 'huevo', 'zanahoria', 'queso cremoso', 'palta', 'fideos'].map((n) => dibujo(n)).join('') }), el('h1', {}, '¿Qué cocino?'),
-      el('p', {}, invitado ? `Te invitaron a la heladera de ${juntar(duenos) || 'tu casa'}.` : 'Contame qué tenés en la heladera y te digo qué podés cocinar.')),
-    el('section', { className: 'tarjeta' }, el('h2', {}, invitado ? 'Entrá a la heladera' : 'Empecemos'),
-      el('label', {}, '¿Cómo te llamás?', el('input', { maxLength: 20, placeholder: 'Tu nombre', autocomplete: 'given-name', oninput: (e) => (p.nombre = e.target.value) })),
-      interruptor('Soy vegetariana/o', false, (e) => (p.veg = e.target.checked)),
-      boton(invitado ? 'Entrar' : 'Empezar', listo, 'principal'),
-      conocidos.length > 0 && el('div', { className: 'grupo' }, el('span', {}, '¿Ya estabas?'), conocidos.map((x) => ficha(`Soy ${x.nombre}`, false, () => entrar(x.id)))),
-      !invitado && el('p', { className: 'nota' }, 'Funciona sin internet. Las fotos con IA, Ollita y la búsqueda de recetas sí lo necesitan.')),
-    !invitado && el('details', { className: 'tarjeta' }, el('summary', {}, 'Me invitaron a una heladera'), el('p', { className: 'nota' }, 'Abrí el link que te mandaron o escribí el código.'), codigo,
-      el('button', { type: 'button', className: 'segundo', onclick: (e) => conCarga(e, async () => { invitado = await D.mirarCocina(codigo.value); navegar(); scrollTo(0, 0); }) }, 'Buscar la heladera')));
+      el('p', {}, casa || 'Contame qué tenés en la heladera y te digo qué podés cocinar.')),
+    alta.paso === 1 ? el('form', { className: 'tarjeta', onsubmit: (e) => { e.preventDefault(); conCarga({ currentTarget: e.submitter ?? e.target }, seguir); } }, el('h2', {}, 'Empecemos'),
+      el('label', {}, '¿Cómo te llamás?', el('input', { maxLength: 20, value: p.nombre, placeholder: 'Tu nombre', autocomplete: 'given-name', oninput: (e) => (p.nombre = e.target.value) })),
+      el('p', { className: 'pregunta' }, '¿Te invitaron a una heladera?'),
+      el('div', { className: 'grupo' }, ficha('No', !si, () => { invitado = null; cambiar({ invitan: false }); }), ficha('Sí, me invitaron', si, () => cambiar({ invitan: true }))),
+      si && !invitado && el('label', {}, 'Código de la heladera', el('input', { value: alta.codigo, placeholder: 'tomate-olla-canela-123456', autocapitalize: 'none', autocomplete: 'off', oninput: (e) => (alta.codigo = e.target.value) }), el('small', {}, 'Si tenés el link, abrilo y entrás sin escribir el código.')),
+      el('button', { className: 'principal' }, 'Seguir'), yaEstabas,
+      !si && el('p', { className: 'nota' }, 'Funciona sin internet. Las fotos con IA, Ollita y la búsqueda de recetas sí lo necesitan.'))
+      : el('section', { className: 'tarjeta' }, el('h2', {}, `${p.nombre}, ¿cómo comés?`), formaDeComer(p, (c) => { Object.assign(p, c); pantallaBienvenida(); }),
+        boton(invitado ? 'Entrar a la heladera' : 'Empezar', () => entrar(Date.now().toString(36), { ...p }), 'principal'),
+        el('p', { className: 'nota' }, 'Se pregunta una sola vez. Después lo cambiás tocando tu inicial, arriba.'), yaEstabas, boton('Volver', () => cambiar({ paso: 1 }), 'simple')));
 }
 const enlace = () => location.origin + location.pathname + '#cocina=' + D.estado.codigo;
 async function mandarLink() {
@@ -253,19 +265,23 @@ function revisar(alimentos, nota) {
 /* ---------- tarjetas de recetas ---------- */
 const tiempo = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
 const DIFICULTAD = ['', 'Fácil', 'Media', 'Elaborada'];
+// Las fotos propias están en la app en dos tamaños. Si la grande no llega, queda la chica; si no hay ninguna, el dibujo.
 function imagen(r, grande) {
-  const src = (grande && r.grande) || r.imagen;
+  const chica = r.foto ? `img/platos/${r.id}-m.webp` : r.imagen, src = [grande && r.foto && `img/platos/${r.id}.webp`, chica].filter(Boolean);
   const caja = el('div', { className: 'imagen' });
-  const dibujar = () => { caja.classList.add('dibujada'); caja.innerHTML = plato(r); };
-  if (src) caja.append(el('img', { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer', onerror: dibujar })); else dibujar();
+  if (r.foto && grande) caja.style.backgroundImage = `url(${chica})`;
+  const img = el('img', { alt: '', loading: grande ? 'eager' : 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' });
+  const probar = () => { if (src.length) img.src = src.shift(); else { caja.classList.add('dibujada'); caja.innerHTML = plato(r); } };
+  img.onerror = probar; caja.append(img); probar();
   return caja;
 }
-function tarjeta({ r, c, grupo }) {
+function tarjeta({ r, c, grupo, si, no }) {
   const falta = c.faltan.map((i) => i.n);
   return el('a', { className: 'receta', href: '#/receta/' + r.id }, imagen(r),
     el('div', {}, el('h3', {}, r.nombre), el('p', { className: 'datos' }, [r.minutos && tiempo(r.minutos), DIFICULTAD[r.dificultad], r.sitio].filter(Boolean).join(' · ')),
       grupo === 'web' ? el('p', { className: 'falta' }, r.soloLink ? 'Se abre en su página' : 'Mirá los ingredientes') : el('p', { className: falta.length ? 'falta' : 'listo' }, falta.length ? `Te falta: ${falta.length > 3 ? falta.slice(0, 2).join(', ') + ` y ${falta.length - 2} más` : juntar(falta)}` : 'Tenés todo'),
-      r.usaVeggie && el('p', { className: 'veggie' }, 'Con versión veggie')),
+      r.usaVeggie && el('p', { className: 'veggie' }, 'Con versión veggie'),
+      no.length ? el('p', { className: 'quien' }, `Para ${nombres(si)}`) : si.length > 1 && distintos(si) && el('p', { className: 'quien todos' }, 'Para todos')),
     favorita(r.id) && el('i', { className: 'favo', svg: ICONOS.corazon, title: 'Favorita' }));
 }
 const grilla = (l) => el('div', { className: 'grilla' }, l.map(tarjeta));
@@ -283,7 +299,8 @@ function quienesComen() {
     const n = s.includes(x.id) ? s.filter((i) => i !== x.id) : [...s, x.id];
     if (!n.length) return aviso('Alguien tiene que comer');
     sesion.comen = n.length === p.length ? null : n; D.recordar('comen', sesion.comen); navegar();
-  }, x.veg ? ICONOS.hoja : null)));
+  }, L.sinCarne(x) ? ICONOS.hoja : null)),
+    distintos() && ficha('Solo lo que sirve para todos', sesion.filtros.juntos, () => { sesion.filtros = { ...sesion.filtros, juntos: !sesion.filtros.juntos }; D.recordar('filtros', sesion.filtros); navegar(); }));
 }
 const filtros = () => ({ ...sesion.filtros, sin: [...new Set([...(ajustes().sin ?? []), ...(sesion.filtros.sin ?? [])])] });
 function panelFiltros() {
@@ -300,13 +317,13 @@ function panelFiltros() {
       el('div', { className: 'grupo' }, el('span', {}, 'Para llevar'), ficha('Sirve de vianda', f.vianda, () => poner({ vianda: !f.vianda })))]);
 }
 function pantallaCocinar() {
-  const f = filtros(), m = mesa();
+  const f = filtros();
   const l = mirarTodas(todas().filter((r) => !r.soloLink && !r.cruda && L.pasaFiltros(r, f))).sort((a, b) => a.c.faltan.length - b.c.faltan.length || b.c.pronto - a.c.pronto || b.c.tengo.length - a.c.tengo.length);
   const de = (g) => l.filter((x) => x.grupo === g);
   const seccion = (g, titulo, bajada, max) => { const x = de(g); return x.length > 0 && el('section', {}, el('h2', {}, titulo), el('p', { className: 'bajada' }, bajada), porTandas(g, x, max)); };
   const hay = tengo().size;
   mostrar('cocinar', encabezado('¿Qué cocinamos?', hay ? 'Con lo que hay en casa' : 'Cargá la heladera y te digo qué sale'), quienesComen(), panelFiltros(),
-    el('div', { className: 'cargar' }, boton('Buscar en internet', (e) => buscarWeb(L.consultas(tengo(), { veg: m.veg, tipo: f.tipo }), e.currentTarget), 'principal', ICONOS.globo), boton('Sorprendeme', () => {
+    el('div', { className: 'cargar' }, boton('Buscar en internet', (e) => buscarWeb(L.consultas(tengo(), { veg: comensales().every(L.sinCarne), tipo: f.tipo }), e.currentTarget), 'principal', ICONOS.globo), boton('Sorprendeme', () => {
       const x = [...de('ya'), ...de('casi')], y = x.length ? x : l; y.length ? ir('#/receta/' + y[Math.floor(Math.random() * y.length)].r.id) : aviso('No hay recetas con esos filtros');
     }, 'segundo', ICONOS.dado)),
     seccion('ya', 'Podés hacerla ya', 'Tenés todo lo necesario.', 12), seccion('casi', 'Te faltan una o dos cosas', 'Una vuelta rápida por el súper.', 12),
@@ -317,7 +334,7 @@ async function buscarWeb(consultas, b, desde = '') {
   if (!consultas.length) return aviso('Cargá algo en la heladera para buscar', ['Cargar', () => ir('#/')]);
   const antes = [...b.childNodes]; b.disabled = true; b.textContent = 'Buscando recetas…';
   try {
-    const r = await D.pedir('buscar', { consultas, veg: mesa().veg, conocidas: deWeb().map((x) => x.link) });
+    const r = await D.pedir('buscar', { consultas, veg: comensales().every(L.sinCarne), conocidas: deWeb().map((x) => x.link) });
     const nuevas = (r.recetas ?? []).filter((x) => /^https:\/\//.test(x.link)).map(L.deInternet);
     // Se guardan hasta 120; las más viejas que nadie marcó se van.
     const fijas = new Set([...D.entradas('f:').map(([id]) => id), ...D.entradas('m:').map(([, x]) => x.r)]);
@@ -357,19 +374,22 @@ function pantallaIdeas() {
 
 /* ---------- una receta ---------- */
 const porciones = {};
+// Lo que se usa en un paso, con su dibujo. La cantidad aparece la primera vez.
+const usaPaso = (usa, factor = 1) => usa.length > 0 && el('ul', { className: 'usa' }, usa.map((i) => el('li', {}, el('i', { svg: dibujo(i.n) }), mayus(i.n), i.c && el('b', {}, L.escalar(i.c, factor)))));
 function pantallaReceta(id) {
   const base = receta(id);
   if (!base) return mostrar('', encabezado('No encontré esa receta'), boton('Ver ideas', () => ir('#/ideas'), 'principal'));
-  const x = mirar(base) ?? { ...mirar(base, { veg: false, evita: [] }), noSirve: true };
+  const x = mirar(base) ?? { ...mirar(base, [{}]), si: [], no: comensales(), noSirve: true };
+  const m = L.reunir(x.si); x.r = L.aclararPasos(base, x.r);
   const { r, c } = x, comprar = [...c.faltan, ...c.opcionales.filter((i) => i.soloCarne)], n = porciones[id] ?? base.porciones, factor = n / base.porciones;
   const tacha = (i) => c.tengo.find((t) => t.n === i.n);
   const guardaFav = () => D.guardar({ ['f:' + id]: favorita(id) ? null : { t: Date.now() } });
-  const paraPreguntar = { receta: { nombre: r.nombre, porciones: n, ingredientes: r.ingredientes.map((i) => `${i.n} ${L.escalar(i.c, factor)}`), pasos: r.pasos.map((p) => p.t), ...(r.usaVeggie && { version_veggie: r.veggie.como }) } };
+  const paraPreguntar = { receta: { nombre: r.nombre, porciones: n, ingredientes: r.ingredientes.map((i) => `${i.n} ${L.escalar(i.c, factor)}`), pasos: r.pasos.map((p) => p.t + (p.ojo ? ' ' + p.ojo : '')), ...(r.usaVeggie && { version_veggie: r.veggie.como }) } };
   const renglon = (i) => {
     const t = tacha(i), falta = !t && (!i.op || i.soloCarne);
     return el('li', { className: t ? 'esta' : falta ? 'no' : 'opcional' }, el('i', { svg: dibujo(t?.cual ?? i.n) }),
       el('span', {}, el('b', {}, mayus(t?.cual ?? i.n)), !t && i.o?.length ? ` o ${juntar(i.o).replace(/ y ([^ ]+)$/, ' o $1')}` : '', i.c && el('small', {}, L.escalar(i.c, factor)), i.esVeggie ? el('small', {}, 'para la versión veggie') : i.soloCarne ? el('small', {}, 'solo para quien come carne') : i.op && el('small', {}, 'opcional')),
-      t ? el('em', {}, 'Hay') : !base.cruda && boton('Reemplazar', () => reemplazo(i, r), 'simple'));
+      t ? el('em', {}, 'Hay') : !base.cruda && boton('Reemplazar', () => reemplazo(i, r, m), 'simple'));
   };
   const personasNota = personas();
   mostrar('una',
@@ -377,29 +397,29 @@ function pantallaReceta(id) {
       el('button', { type: 'button', className: 'redondo fav', 'aria-label': 'Favorita', 'aria-pressed': String(favorita(id)), svg: ICONOS.corazon, onclick: guardaFav })),
     el('div', { className: 'hoja' },
       el('h1', {}, r.nombre), el('p', { className: 'datos' }, [r.minutos && tiempo(r.minutos), DIFICULTAD[r.dificultad], L.equipo(r).filter((e) => e !== 'otro').map(mayus).join(', ')].filter(Boolean).join(' · ')),
-      x.noSirve && el('p', { className: 'alerta' }, mesa().veg && !base.veg ? 'No la pude confirmar como vegetariana.' : 'Tiene algo que alguien de la mesa evita.', ' Fijate quiénes comen hoy.'),
+      x.no.length > 0 && el('p', { className: 'alerta' }, x.si.length > 0 && `Es para ${nombres(x.si)}. `, x.no.map((p) => { const t = L.motivo(base, p); return `A ${p.nombre} no le sirve${t ? `: lleva ${t}` : ''}. `; })),
       r.usaVeggie && el('div', { className: 'cuadro' }, el('h2', {}, 'Versión veggie'), el('p', {}, r.veggie.como)),
-      mesa().evita.length > 0 && el('p', { className: 'nota' }, 'Filtré por ingredientes. Si hay alergia o celiaquía, revisá igual los envases.'),
+      m.evita.length > 0 && el('p', { className: 'nota' }, 'Filtré por ingredientes. Si hay alergia o celiaquía, revisá igual los envases.'),
       L.equipo(r).includes('otro') && el('p', { className: 'nota' }, 'Esta receta pide algún equipo especial. Mirá los pasos antes de empezar.'),
       base.soloLink ? el('p', {}, 'Esta receta la podés leer en su página original.') : [
         el('div', { className: 'titulo' }, el('h2', {}, 'Ingredientes'), !base.cruda && el('div', { className: 'porciones' }, boton('−', () => { porciones[id] = Math.max(1, n - 1); navegar(); }), el('span', { 'aria-live': 'polite' }, plural(n, 'porción', 'porciones')), boton('+', () => { porciones[id] = Math.min(20, n + 1); navegar(); }))),
         el('ul', { className: 'ingredientes' }, r.ingredientes.map(renglon)),
         comprar.length > 0 && !base.cruda && boton(comprar.length === 1 ? `Sumar ${comprar[0].n} a compras` : `Sumar las ${comprar.length} cosas que faltan a compras`, () => aCompras(comprar.map((i) => ({ n: i.n, c: L.escalar(i.c, factor) }))), 'segundo ancho', ICONOS.bolsa),
-        el('h2', {}, 'Paso a paso'), el('ol', { className: 'pasos' }, r.pasos.map((p) => el('li', {}, p.t, p.m && el('small', {}, tiempo(p.m)))))],
+        el('h2', {}, 'Paso a paso'), el('ol', { className: 'pasos' }, L.porPaso(r).map((usa, i) => el('li', {}, r.pasos[i].t, r.pasos[i].ojo && el('strong', { className: 'ojo' }, r.pasos[i].ojo), usaPaso(usa, factor), r.pasos[i].m && el('small', { className: 'reloj-paso', svg: ICONOS.reloj }, tiempo(r.pasos[i].m)))))],
       base.link && el('p', { className: 'fuente' }, 'Receta de ', el('a', { href: base.link, target: '_blank', rel: 'noopener' }, base.sitio), base.cruda || base.soloLink ? '.' : ', con los pasos resumidos por la IA. Ante la duda, mirá la original.'),
       el('div', { className: 'fila' }, boton('Poner en la semana', () => elegirTurno(id), 'segundo', ICONOS.semana), boton('Tengo una duda', () => asistente(paraPreguntar), 'segundo')),
       el('h2', {}, 'Notas de la casa'),
       personasNota.map((p) => el('label', { className: 'notita' }, p.nombre, el('textarea', { rows: 2, maxLength: 400, placeholder: 'Ej.: la próxima, menos sal', value: D.datos[`n:${id}:${p.id}`] ?? '', onchange: (e) => D.guardar({ [`n:${id}:${p.id}`]: e.target.value.trim() || null }) })))),
-    !base.soloLink && el('div', { className: 'empezar' }, boton('Empezar a cocinar', () => cocinar({ ...r, porciones: n, ingredientes: r.ingredientes.map((i) => ({ ...i, c: L.escalar(i.c, factor) })) }, (paso) => asistente({ ...paraPreguntar, paso })), 'principal', ICONOS.olla)));
+    !base.soloLink && el('div', { className: 'empezar' }, boton('Empezar a cocinar', () => cocinar({ ...r, porciones: n, ingredientes: r.ingredientes.map((i) => ({ ...i, c: L.escalar(i.c, factor) })) }, (paso) => asistente({ ...paraPreguntar, paso }), { foto: () => imagen(r, true), usa: L.porPaso(r).map((u) => () => usaPaso(u.map((i) => ({ ...i, c: i.c && L.escalar(i.c, factor) })))) }), 'principal', ICONOS.olla)));
 }
-function reemplazo(i, r) {
+function reemplazo(i, r, m) {
   const ideas = REEMPLAZOS[clave(i.n)] ?? [], res = el('div', { className: 'respuesta', 'aria-live': 'polite' });
-  const veg = mesa().veg, sirven = ideas.filter((t) => !veg || /veggie/.test(t) || !/jamón|panceta|salame|pollo|cerdo|carne/i.test(t));
+  const sirven = ideas.filter((t) => consejoSirve(t, m));
   const d = ventana(`Sin ${i.n}`, [
     sirven.length ? [el('p', {}, 'Podés usar:'), el('ul', { className: 'ideas-reemplazo' }, sirven.map((t) => el('li', {}, t)))] : el('p', {}, 'No tengo un reemplazo anotado. Preguntale a la asistente.'), res,
     el('button', { type: 'button', className: 'segundo ancho', onclick: async (e) => {
       const b = e.currentTarget; b.disabled = true; res.textContent = 'Pensando con lo que hay en casa…';
-      try { res.textContent = (await D.pedir('reemplazo', { receta: r.nombre, falta: i.n, tengo: listaTengo(), veg, evita: mesa().evita.map((x) => EVITABLES[x]).join(', ') })).respuesta; } catch (x) { res.textContent = x.message; }
+      try { res.textContent = (await D.pedir('reemplazo', { receta: r.nombre, falta: i.n, tengo: listaTengo(), veg: m.veg, evita: m.evita.map((x) => EVITABLES[x] ?? 'Sin miel').join(', ') })).respuesta; } catch (x) { res.textContent = x.message; }
       b.disabled = false;
     } }, 'Buscar uno con lo que tengo'),
     boton('Prefiero comprarlo', () => { d.close(); aCompras([i]); }, 'simple')]);
@@ -471,9 +491,9 @@ function elegirTurno(id) {
 function pantallaSemana() {
   const faltan = new Map();
   const casilla = (f, t) => {
-    const k = `m:${f}:${t}`, r = receta(D.datos[k]?.r), x = r && (mirar(r) ?? mirar(r, { veg: false, evita: [] }));
+    const k = `m:${f}:${t}`, r = receta(D.datos[k]?.r), x = r && (mirar(r) ?? { ...mirar(r, [{}]), si: [] });
     x?.c.faltan.forEach((i) => !r.cruda && faltan.set(clave(i.n), i));
-    return el('div', { className: 'turno' }, el('span', {}, TURNOS[t]), r ? [el('a', { href: '#/receta/' + r.id }, r.nombre, el('small', {}, x.c.faltan.length && !r.cruda ? `falta ${juntar(x.c.faltan.slice(0, 3).map((i) => i.n))}` : tiempo(r.minutos || 30))), el('button', { type: 'button', className: 'cerrar', 'aria-label': `Sacar ${r.nombre}`, onclick: () => D.guardar({ [k]: null }) }, '×')] : boton('Elegir', () => elegirReceta(k, t), 'simple'));
+    return el('div', { className: 'turno' }, el('span', {}, TURNOS[t]), r ? [el('a', { href: '#/receta/' + r.id }, r.nombre, el('small', {}, x.c.faltan.length && !r.cruda ? `falta ${juntar(x.c.faltan.slice(0, 3).map((i) => i.n))}` : tiempo(r.minutos || 30), x.no.length > 0 && x.si.length > 0 && ` · para ${nombres(x.si)}`)), el('button', { type: 'button', className: 'cerrar', 'aria-label': `Sacar ${r.nombre}`, onclick: () => D.guardar({ [k]: null }) }, '×')] : boton('Elegir', () => elegirReceta(k, t), 'simple'));
   };
   const cuerpo = dias().map((f, i) => el('section', { className: 'dia' }, el('h2', {}, nombreDia(f, i)), Object.keys(TURNOS).map((t) => casilla(f, t))));
   // Los días que ya pasaron se borran solos.
@@ -489,17 +509,29 @@ function elegirReceta(k, t) {
   pintar();
 }
 
-/* ---------- menú ---------- */
+/* ---------- perfil y menú ---------- */
+// Cómo come una persona. Se usa al entrar, en el perfil y para quien no tiene celular.
+function formaDeComer(p, cambiar) {
+  const evita = p.evita ?? [], alterna = (k) => cambiar({ evita: evita.includes(k) ? evita.filter((x) => x !== k) : [...evita, k] });
+  return [el('div', { className: 'grupo', role: 'group', 'aria-label': 'Cómo comés' }, [['De todo', !L.sinCarne(p), {}], ['Vegetariana/o', p.veg && !p.vegana, { veg: true }], ['Vegana/o', p.vegana, { veg: true, vegana: true }]].map(([t, si, c]) => ficha(t, si, () => cambiar({ veg: false, vegana: false, ...c })))),
+    el('p', { className: 'pregunta' }, '¿Hay algo que no puedas comer?'),
+    el('div', { className: 'grupo' }, Object.entries(EVITABLES).filter(([k]) => !(p.vegana && 'lh'.includes(k))).map(([k, t]) => ficha(k === 'g' ? 'Soy celíaca/o' : t, evita.includes(k), () => alterna(k))))];
+}
+function perfil(id) {
+  const caja = el('div', { className: 'perfil-datos' });
+  const g = (c) => { D.guardar({ ['p:' + id]: { ...D.datos['p:' + id], ...c } }); pintar(); };
+  const pintar = () => { const p = D.datos['p:' + id]; caja.replaceChildren(...[el('label', {}, 'Nombre', el('input', { value: p.nombre, maxLength: 20, onchange: (e) => e.target.value.trim() && g({ nombre: e.target.value.trim() }) })), ...formaDeComer(p, g)]); };
+  pintar();
+  return caja;
+}
+function miPerfil() {
+  ventana('Tu perfil', [perfil(yo()), el('p', { className: 'nota' }, otros().length ? 'Las recetas se filtran solas. Como comparten heladera, aparece lo que le sirve a cada uno, y cada receta dice para quién es.' : 'Las recetas se filtran solas con lo que marques acá.')]);
+}
 function pantallaAjustes() {
   const a = ajustes(), guardarA = (c) => D.guardar({ 'a:ajustes': { ...D.datos['a:ajustes'], ...c } });
-  const perfil = (id) => { const p = D.datos['p:' + id], g = (c) => D.guardar({ ['p:' + id]: { ...D.datos['p:' + id], ...c } });
-    return [el('label', {}, 'Nombre', el('input', { value: p.nombre, maxLength: 20, onchange: (e) => e.target.value.trim() && g({ nombre: e.target.value.trim() }) })),
-      interruptor('Vegetariana/o', p.veg, (e) => g({ veg: e.target.checked }), 'Las recetas se adaptan cuando come'),
-      el('div', { className: 'grupo' }, Object.entries(EVITABLES).map(([k, t]) => ficha(t, p.evita?.includes(k), () => g({ evita: p.evita?.includes(k) ? p.evita.filter((x) => x !== k) : [...(p.evita ?? []), k] }))))]; };
-  const comeAsi = (p) => [p.veg && 'vegetariana/o', ...(p.evita ?? []).map((e) => EVITABLES[e].toLowerCase())].filter(Boolean).join(', ') || 'come de todo';
   const nuevo = el('input', { placeholder: 'Agregar otro', 'aria-label': 'Agregar a lo que siempre hay' });
   mostrar('ajustes', el('header', { className: 'encabezado' }, el('button', { type: 'button', className: 'redondo', 'aria-label': 'Volver', svg: ICONOS.volver, onclick: () => ir(sesion.desde ?? '#/') }), el('div', {}, el('h1', {}, 'Menú'))),
-    el('section', { className: 'tarjeta' }, el('h2', {}, 'Yo'), perfil(yo())),
+    el('section', { className: 'tarjeta' }, el('h2', {}, 'Tu perfil'), perfil(yo())),
     el('section', { className: 'tarjeta' }, interruptor(el('h2', {}, 'Heladera compartida'), compartida(), compartir, compartida() ? 'Los cambios se ven en todos los celulares' : 'Para quienes viven con vos'),
       compartida() && [D.estado.error && el('p', { className: 'alerta' }, D.estado.error), boton('Mandar el link', mandarLink, 'principal'), el('p', { className: 'nota' }, 'Código, por si el link no abre: ', el('b', { className: 'llave' }, D.estado.codigo))],
       otros().length > 0 && el('ul', { className: 'gente' }, otros().map((p) => el('li', {}, el('span', {}, el('b', {}, p.nombre), el('small', {}, comeAsi(p))), p.sinCelular && boton('Editar', () => ventana(p.nombre, perfil(p.id)), 'simple'), boton('Quitar', () => { if (confirm(`¿Quitar a ${p.nombre} de la lista?`)) D.guardar({ ['p:' + p.id]: null }); }, 'simple')))),
@@ -512,7 +544,7 @@ function pantallaAjustes() {
     el('section', { className: 'tarjeta' }, el('h2', {}, 'IA y búsqueda'), el('p', { className: 'nota' }, D.estado.codigo ? 'Usan internet. Tu heladera tiene una copia en la nube.' : 'Usan internet. La primera vez se guarda una copia privada de tu heladera en la nube.'),
       el('button', { type: 'button', className: 'simple', onclick: (e) => conCarga(e, async () => { await D.pedir('probar'); aviso('La IA y la búsqueda están conectadas'); }) }, 'Probar la conexión')),
     el('section', { className: 'tarjeta' }, el('h2', {}, 'Créditos'), el('p', { className: 'nota' }, 'Las recetas de internet son de Paulina Cocina y El Gourmet, con enlace a cada original.'),
-      el('button', { type: 'button', className: 'simple', onclick: async () => { const c = await fetch('img/creditos.json').then((r) => r.json()).catch(() => ({})); ventana('Fotos', el('ul', { className: 'creditos' }, Object.entries(c).map(([id, f]) => el('li', {}, (receta(id)?.nombre ?? id) + ': ', el('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.autor || 'autor sin datos'), `, ${f.lic}`)))); } }, 'Ver autores de las fotos')));
+      el('button', { type: 'button', className: 'simple', onclick: async () => { const c = await fetch('img/creditos.json').then((r) => r.json()).catch(() => ({})); ventana('Fotos', el('ul', { className: 'creditos' }, Object.entries(c).map(([id, f]) => el('li', {}, (receta(id)?.nombre ?? id) + ': ', el('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.autor || 'autor sin datos'), `, ${f.lic}, recortada`)))); } }, 'Ver autores de las fotos')));
 }
 
 /* ---------- arranque ---------- */

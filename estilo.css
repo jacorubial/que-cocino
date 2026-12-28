@@ -64,7 +64,7 @@ section > .bajada { color: var(--gris); margin: 3px 0 12px; }
 .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 20px 12px; }
 .grilla + .ancho { margin-top: 18px; }
 .receta { position: relative; color: inherit; text-decoration: none; display: grid; grid-template-rows: auto 1fr; gap: 8px; align-content: start; }
-.imagen { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--hoja-claro); } .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.imagen { background-size: cover !important; background-position: center !important; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--hoja-claro); } .imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dibujada { display: grid; place-items: center; background: var(--frio); } .dibujada .plato { width: 94%; }
 .receta:nth-child(3n+1) .dibujada { background: #fdf1dd; } .receta:nth-child(3n) .dibujada { background: #eef6e8; }
 .receta .datos { font-size: 14px; color: var(--gris); margin-top: 3px; } .falta, .listo, .veggie { font-size: 14.5px; line-height: 1.3; margin-top: 4px; }
@@ -103,6 +103,9 @@ section > .bajada { color: var(--gris); margin: 3px 0 12px; }
 .gente { list-style: none; margin: 0; padding: 0; } .gente li { display: flex; align-items: center; gap: 14px; padding: 8px 0; border-top: 1.5px dashed var(--linea); } .gente span { flex: 1; } .gente small { display: block; }
 .codigo.chico { font: 600 15px/1.4 Karla, sans-serif; } .llave { user-select: all; color: var(--tinta); } summary { font-weight: 700; min-height: 28px; cursor: pointer; } details[open] summary { margin-bottom: 12px; } details > * + * { margin-top: 10px; } details .segundo { width: 100%; }
 
+.usa { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; } .usa li, .pasos .usa li { display: flex; align-items: center; gap: 6px; min-height: 0; padding: 3px 12px 3px 5px; border-radius: 18px; background: var(--hoja-claro); font-size: 15px; } .pasos .usa li { counter-increment: none; } .pasos .usa li::before { content: none; } .usa svg { width: 28px; height: 28px; display: block; }
+.reloj-paso { display: flex !important; align-items: center; gap: 6px; margin-top: 8px; } .reloj-paso svg { width: 18px; height: 18px; } .paso .usa { margin: 0; } .paso .usa li { font-size: 18px; } .paso .usa svg { width: 36px; height: 36px; } .paso .imagen { aspect-ratio: auto; height: min(30vh, 260px); width: 100%; } .paso .imagen .plato { height: 100%; margin: auto; display: block; }
+
 /* Barra, asistente, relojes */
 .ajustes ~ #asistente { display: none; }
 #barra { position: fixed; inset: auto 0 0; background: #fff; border-top: 2.5px solid var(--tinta); display: flex; justify-content: center; padding: 5px 4px calc(5px + var(--abajo)); z-index: 5; }
@@ -135,7 +138,7 @@ dialog { color: inherit; } dialog::backdrop { background: #20332b80; }
 .modo-cocina { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: calc(12px + env(safe-area-inset-top, 0px)) 20px calc(16px + var(--abajo)); background: #fff; } .modo-cocina[open] { display: flex; flex-direction: column; gap: 14px; }
 .modo-cocina > :not(.aviso) { width: 100%; max-width: 760px; margin-inline: auto; } .modo-cocina header { display: flex; justify-content: space-between; align-items: center; } .modo-cocina .cerrar { font-size: 34px; }
 .avance { display: flex; gap: 5px; } .avance i { flex: 1; height: 8px; border-radius: 4px; background: var(--linea); } .avance .si { background: var(--tomate); }
-.paso { flex: 1; overflow-y: auto; display: grid; gap: 18px; align-content: center; align-content: safe center; } .paso h2 { color: var(--tomate-oscuro); font-size: 26px; } .paso p { font-size: clamp(26px, 7.2vw, 38px); line-height: 1.3; } .paso .chica { font-size: 19px; }
+.paso { flex: 1; overflow-y: auto; display: grid; gap: 18px; align-content: center; align-content: safe center; } .paso h2 { color: var(--tomate-oscuro); font-size: 26px; } .paso p { font-size: clamp(23px, 6.2vw, 34px); line-height: 1.3; } .paso .chica { font-size: 19px; }
 .poner { justify-self: start; min-height: 62px; padding: 10px 24px; border-radius: 16px; border: 2.5px solid var(--tinta); background: var(--yema); font-size: 21px; font-weight: 700; }
 .a-mano { list-style: none; margin: 0; padding: 0; } .a-mano label { display: flex; align-items: center; gap: 13px; min-height: 48px; font-size: 20px; font-weight: 500; } .a-mano small { font-size: 17px; }
 .ayudas { display: flex; justify-content: space-between; gap: 12px; } .modo-cocina footer { display: flex; gap: 10px; } .modo-cocina footer button { flex: 1; min-height: 66px; font-size: 21px; } .modo-cocina footer .principal { flex: 2; }
@@ -156,3 +159,7 @@ dialog { color: inherit; } dialog::backdrop { background: #20332b80; }
 .i-humo { animation: humo .9s 1.75s ease-out both; }
 @keyframes humo { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; } }
+.perfil { background: var(--yema-claro); font: 400 21px/1 Caprasimo, serif; }
+.perfil-datos { display: grid; gap: 14px; } .pregunta { font-weight: 700; }
+.quien { font-size: 14px; line-height: 1.3; margin-top: 4px; font-weight: 700; } .quien.todos { color: var(--hoja); }
+.ojo { display: block; margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: var(--yema-claro); }

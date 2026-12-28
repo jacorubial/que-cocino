@@ -32,23 +32,48 @@ export function itemNuevo(n, c = '', extra = {}) {
 }
 
 /* ---------- quién come ---------- */
+// Cada persona: veg (sin carne ni pescado), vegana (además sin lácteos, huevo ni miel) y evita (g, l, h, n).
+export const sinCarne = (p) => !!(p.veg || p.vegana);
+export const evitaDe = (p) => [...new Set([...(p.evita ?? []), ...(p.vegana ? ['l', 'h', 'm'] : [])])];
 export const reunir = (personas) => ({
-  veg: personas.some((p) => p.veg), mixto: personas.some((p) => p.veg) && personas.some((p) => !p.veg),
-  evita: [...new Set(personas.flatMap((p) => p.evita ?? []))],
+  veg: personas.some(sinCarne), mixto: personas.some(sinCarne) && !personas.every(sinCarne),
+  evita: [...new Set(personas.flatMap(evitaDe))],
 });
 
 // Deja la receta como la puede comer esa mesa. Devuelve null si no hay forma.
 export function adaptar(r, mesa) {
   if (mesa.veg && !r.veg && !r.veggie) return null;
   const veggie = mesa.veg && !r.veg;
-  const ingredientes = [], todos = veggie && r.veggie.pone ? [...r.ingredientes, { n: r.veggie.pone[0], o: r.veggie.pone.slice(1), esVeggie: 1 }] : r.ingredientes;
+  const cambios = [], ingredientes = [], todos = veggie && r.veggie.pone ? [...r.ingredientes, { n: r.veggie.pone[0], o: r.veggie.pone.slice(1), esVeggie: 1 }] : r.ingredientes;
   for (const i of todos) {
-    if (veggie && r.veggie.saca.includes(i.n)) { if (mesa.mixto) ingredientes.push({ ...i, soloCarne: 1, op: 1 }); continue; }
+    if (veggie && r.veggie.saca.includes(i.n)) { if (mesa.mixto && !mesa.evita.some((e) => tiene(i.n, e))) ingredientes.push({ ...i, soloCarne: 1, op: 1 }); continue; }
     const opciones = [i.n, ...(i.o ?? [])].filter((o) => !(mesa.veg && esAnimal(o)) && !mesa.evita.some((e) => tiene(o, e)));
+    if (opciones[0] !== i.n && !i.esVeggie) cambios.push({ n: i.n, por: opciones[0] });
     if (opciones.length) ingredientes.push({ ...i, n: opciones[0], o: opciones.slice(1) });
     else if (!i.op) return null;
   }
-  return { ...r, ingredientes, usaVeggie: veggie };
+  return { ...r, ingredientes, cambios, usaVeggie: veggie };
+}
+
+// En una casa cada uno come distinto: la receta aparece si le sirve al menos a una persona, y dice a quiénes.
+export function paraQuienes(r, gente) {
+  let si = [], receta = null;
+  for (const p of gente) { const a = adaptar(r, reunir([...si, p])); if (a) { si = [...si, p]; receta = a; } }
+  return receta && { receta, si, no: gente.filter((p) => !si.includes(p)) };
+}
+// Los pasos nombran los ingredientes originales: donde aparece uno que no va, se aclara ahí mismo.
+export function aclararPasos(base, r) {
+  if (!r.cambios?.length) return r;
+  const usa = porPaso(base);
+  return { ...r, pasos: r.pasos.map((p, k) => {
+    const van = r.cambios.filter((c) => usa[k].some((i) => i.n === c.n));
+    return van.length ? { ...p, ojo: van.map((c) => (c.por ? `Usá ${c.por} en lugar de ${c.n}.` : `Sin ${c.n}.`)).join(' ') } : p;
+  }) };
+}
+// Lo primero que esa persona no puede comer de una receta.
+export function motivo(r, p) {
+  const m = reunir([p]), malo = (o) => (m.veg && !r.veggie && esAnimal(o)) || m.evita.some((e) => tiene(o, e));
+  return r.ingredientes.find((i) => !i.op && [i.n, ...(i.o ?? [])].every(malo))?.n;
 }
 
 /* ---------- qué falta ---------- */
@@ -123,4 +148,29 @@ export function consultas(tengo, { veg, tipo } = {}) {
   if (tipo === 'dulce') return items.slice(0, 3).flatMap((k, i) => (i ? [k] : [`postre ${k}`, k]));
   const [a, b, c] = items;
   return [a && b && `${a} ${b}`, a, b, c].filter(Boolean);
+}
+
+// Qué ingredientes nombra cada paso. La cantidad va solo la primera vez, para no repetirla.
+const llana = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const formas = (p) => `${p}(?:s|es)?`;
+const dice = (t, p) => new RegExp(`(?<![a-z])${p}(?![a-z])`).test(t);
+const APODOS = { 'pure de tomate': 'tomate', 'dulce de leche': null, 'crema de leche': 'crema', 'queso crema': null, 'leche de coco': 'coco', 'polvo de hornear': 'polvo', 'masa de tarta': 'masa|discos?', 'aceite de oliva': 'aceite' };
+export function porPaso(r) {
+  const vistos = new Set();
+  const lista = r.ingredientes.map((i) => ({ i, nombres: [i.n, ...(i.o ?? [])].map(llana) }));
+  return r.pasos.map((p) => {
+    let t = llana(p.t).replace(/\bsala(l[oa]s?)?\b/g, 'sal');
+    // Primero los nombres completos, que se tachan del texto: así "pan rallado" no cuenta como "pan".
+    const enteros = new Set();
+    for (const { i, n } of lista.flatMap(({ i, nombres }) => nombres.map((n) => ({ i, n }))).sort((a, b) => b.n.length - a.n.length)) {
+      const patron = n.split(' ').map((w) => (w.length > 2 ? formas(w.replace(/(?<=[^aeiou])es$|s$/, '')) : w)).join(' ');
+      if (dice(t, patron)) { enteros.add(i); if (n.includes(' ')) t = t.replace(new RegExp(patron, 'g'), '·'); }
+    }
+    const usa = lista.filter(({ i, nombres }) => enteros.has(i) || nombres.some((n) => {
+      if (!n.includes(' ')) return false;
+      const corto = n in APODOS ? APODOS[n] : n.split(' ')[0].replace(/s$/, '');
+      return corto && !lista.some((x) => x.i !== i && x.nombres.includes(corto)) && dice(t, formas(`(?:${corto})`));
+    })).map(({ i }) => { const primera = !vistos.has(i); vistos.add(i); return { ...i, c: primera ? i.c : '' }; });
+    return usa;
+  });
 }

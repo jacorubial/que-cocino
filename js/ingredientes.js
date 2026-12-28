@@ -1,6 +1,6 @@
 // Catálogo de ingredientes. Una línea por ingrediente:
 // nombre | sinónimos | lugar (V cajón de verduras, H heladera, F freezer, A alacena) | días que suele durar | dibujo:color | marcas
-// Marcas: c carne, p pescado, g gluten, l lácteo, h huevo, n frutos secos o maní, b básico, * protagonista (sirve para buscar recetas)
+// Marcas: c carne, p pescado, g gluten, l lácteo, h huevo, n frutos secos o maní, m miel, b básico, * protagonista (sirve para buscar recetas)
 const LISTA = `
 tomate|tomate cherry,tomate perita,tomates frescos|V|7|redonda:#e2412e|*
 cebolla|cebolla blanca,cebolla morada,cebolla colorada|V|30|bulbo:#d99a4e|
@@ -121,7 +121,7 @@ nueces|nuez,almendra,castana,mani,frutos secos,avellana,castanas de caju|A|120|n
 manteca de maní|mantequilla de mani,pasta de mani|A|120|frasco:#c98a46|n
 pasas de uva|pasa,pasas|A|240|uvas:#5a2f45|
 semillas|semillas de sesamo,sesamo,chia,girasol,semillas de girasol,lino|A|240|paquete:#c9b37e|
-miel||A|700|frasco:#f0a81f|
+miel||A|700|frasco:#f0a81f|m
 mermelada|jalea,dulce de membrillo,dulce de batata|A|60|frasco:#b32645|
 gelatina|gelatina sin sabor|A|365|paquete:#e8506e|c
 vainilla|esencia de vainilla,extracto de vainilla|A|700|botella:#8c5a33|b
@@ -191,6 +191,10 @@ export const esAnimal = (texto) => {
 };
 
 export const EVITABLES = { g: 'Sin TACC', l: 'Sin lácteos', h: 'Sin huevo', n: 'Sin frutos secos' };
+
+const CONTIENE = { l: /leche(?! vegetal)|yogur|queso|manteca|crema|ricota/i, h: /huevo|mayonesa/i, g: /harina|\bpan\b|soja|fideo|avena|galletita/i, n: /nuez|nueces|almendra|maní/i, m: /miel/i };
+// Si un consejo escrito ("Yogur natural, misma cantidad") le sirve a esa mesa.
+export const consejoSirve = (t, m) => (!m.veg || /veggie/.test(t) || !/jamón|panceta|salame|pollo|cerdo|carne/i.test(t)) && !m.evita.some((e) => CONTIENE[e]?.test(t));
 
 // Reemplazos de siempre, para no gastar consultas de la IA.
 export const REEMPLAZOS = {

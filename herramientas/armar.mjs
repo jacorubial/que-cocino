@@ -1,8 +1,8 @@
 // Convierte recetas.txt en js/recetas.js y avisa si algo no cierra. Uso: node herramientas/armar.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { buscar, esAnimal, CATALOGO } from '../js/ingredientes.js';
 const raiz = new URL('..', import.meta.url);
-// Fotos libres de Wikimedia Commons: se muestran desde ahí, con su autor.
+// Fotos libres de Wikimedia Commons, guardadas en img/platos (grande y chica), con su autor.
 const fotos = JSON.parse(readFileSync(new URL('fotos.json', import.meta.url)));
 const recetas = [], quejas = [];
 for (const l of readFileSync(new URL('recetas.txt', import.meta.url), 'utf8').split('\n')) {
@@ -30,7 +30,7 @@ for (const l of readFileSync(new URL('recetas.txt', import.meta.url), 'utf8').sp
 const ids = new Set();
 for (const r of recetas) {
   if (ids.has(r.id)) quejas.push('repetida ' + r.id); ids.add(r.id);
-  if (fotos[r.id]) { r.imagen = fotos[r.id].chica; r.grande = fotos[r.id].grande; }
+  if (fotos[r.id] && ['', '-m'].every((t) => existsSync(new URL(`img/platos/${r.id}${t}.webp`, raiz)))) r.foto = 1; else quejas.push(r.id + ': sin foto');
   const carnes = r.ingredientes.filter((i) => !i.op && [i.n, ...(i.o ?? [])].every(esAnimal)).map((i) => i.n);
   r.veg = !r.ingredientes.some((i) => [i.n, ...(i.o ?? [])].some(esAnimal));
   if (r.veg && r.veggie) quejas.push(r.id + ': ya es vegetariana');
@@ -43,5 +43,5 @@ for (const r of recetas) {
 writeFileSync(new URL('js/recetas.js', raiz), '// Generado por herramientas/armar.mjs: no editar a mano.\nexport const RECETAS = [\n' + recetas.map((r) => JSON.stringify(r)).join(',\n') + '\n];\n');
 writeFileSync(new URL('img/creditos.json', raiz), JSON.stringify(Object.fromEntries(Object.entries(fotos).map(([id, f]) => [id, { autor: f.autor, lic: f.lic, url: f.url }])), null, 1) + '\n');
 const cuenta = (f) => recetas.filter(f).length;
-console.log(`${recetas.length} recetas · ${cuenta((r) => r.tipo === 'dulce')} dulces · ${cuenta((r) => r.veg)} vegetarianas · ${cuenta((r) => r.veggie)} con versión veggie · ${cuenta((r) => r.imagen)} con foto`);
+console.log(`${recetas.length} recetas · ${cuenta((r) => r.tipo === 'dulce')} dulces · ${cuenta((r) => r.veg)} vegetarianas · ${cuenta((r) => r.veggie)} con versión veggie · ${cuenta((r) => r.foto)} con foto`);
 if (quejas.length) console.log(quejas.join('\n'));

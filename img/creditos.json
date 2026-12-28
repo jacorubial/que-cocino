@@ -1,242 +1,527 @@
 {
- "tortilla-papas": {
-  "autor": "Tamorlan",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg"
- },
- "omelette-queso": {
-  "autor": "Paul Goyette",
-  "lic": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Omelette_with_butter_and_tomatoes.jpg"
- },
- "huevos-tomate": {
-  "autor": "Joe Mahoney",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Shakshuka1.jpg"
- },
- "arroz-huevo": {
-  "autor": "TOMWY fiywooer",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E4%B8%AD%E6%AD%A3%E5%8D%80_Zhongzheng_District_%E9%BC%8E%E6%B3%B0%E8%B1%90_Din_Tai_Fung_restaurant_dinner_August_2019_IX2_12.jpg"
- },
- "risotto-hongos": {
-  "autor": "Burkhard Mücke",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Risotto_Weihnachten_2020_13.jpg"
- },
- "carbonara": {
-  "autor": "Ed Hawco",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Classic-spaghetti-carbonara.jpg"
- },
- "bolognesa": {
-  "autor": "Ivan Vighetto",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg"
- },
- "mac-cheese": {
-  "autor": "hildgrim",
-  "lic": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(1).jpg"
- },
- "noquis-manteca": {
-  "autor": "Paoletta S.",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg"
- },
- "ravioles-salsa": {
-  "autor": "Ramagliolo9",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Ravioli_2020.jpg"
- },
- "ensalada-fideos": {
-  "autor": "TreblRebl (talk)",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Pasta_salad.jpg"
- },
- "lasagna-verdura": {
-  "autor": "Jon Sullivan",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Lasagna_food.jpg"
- },
- "milanesas-horno": {
-  "autor": "Federico L.",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Chicken_milanesa_of_Argentina.jpg"
- },
- "napolitana": {
-  "autor": "Horacio Cambeiro",
-  "lic": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Milanesa_napolitana_argentina.jpg"
- },
- "tarta-jyq": {
-  "autor": "Ghouston",
+ "flan": {
+  "autor": "itszainabdullah",
   "lic": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Quiche.jpg"
+  "url": "https://wordpress.org/photos/photo/30968ea75f/"
  },
- "pascualina": {
-  "autor": "DrTrumpet",
-  "lic": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Torta_Pasqualina_(Ostertorte_aus_Ligurien).jpg"
+ "panchos": {
+  "autor": "manjil2008",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/5726a0bdde/"
+ },
+ "empanadas-carne": {
+  "autor": "sadmantawhed",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/6466a478e5/"
  },
  "empanadas-jyq": {
-  "autor": "JeanneKikoy",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Empanada,_flaky_pastry_perfection.jpg"
+  "autor": "14501907",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/9156abf442/"
  },
- "pizza-casera": {
-  "autor": "Missvain",
+ "mila-berenjena": {
+  "autor": "HaJunkiyada",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fried_Eggplant_Slices.jpg"
+ },
+ "tacos-porotos": {
+  "autor": "manjil2008",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/6006a142c0/"
+ },
+ "fideos-arroz-wok": {
+  "autor": "9338005",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/95166957b5/"
+ },
+ "licuado-banana": {
+  "autor": "23198536",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/72369d507b/"
+ },
+ "wrap-pollo": {
+  "autor": "15602155",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/146620f28c/"
+ },
+ "chocotorta": {
+  "autor": "9338005",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/74669d77e9/"
+ },
+ "avena-nocturna": {
+  "autor": "anariel-design",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/97361d40ac/"
+ },
+ "ensalada-caprese": {
+  "autor": "14467238",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/519685c7ef/"
+ },
+ "budin-banana": {
+  "autor": "anariel-design",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/94261d95a9/"
+ },
+ "hotcakes-avena": {
+  "autor": "swethabc9",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/10365be772/"
+ },
+ "pollo-mostaza": {
+  "autor": "9239930",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/6596ac29b8/"
+ },
+ "torrejas-arroz": {
+  "autor": "14143647",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/13868c904c/"
+ },
+ "bife-ensalada": {
+  "autor": "genesisoba",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/8626af0e80/"
+ },
+ "yogur-frutas": {
+  "autor": "roshanjung26",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/3756a11920/"
+ },
+ "pastel-papa": {
+  "autor": "RuinDig/Yuki Uchida",
   "lic": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Eataly_Las_Vegas_-_Feb_2019_-_Sarah_Stierch_12.jpg"
- },
- "pizza-rapida": {
-  "autor": "Mario56",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
- },
- "pizza-pan": {
-  "autor": "Popo le Chien",
-  "lic": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bruschetta.jpg"
- },
- "tostado": {
-  "autor": "Michael Brewer",
-  "lic": "CC BY-SA 2.5",
-  "url": "https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg"
- },
- "hamburguesas-caseras": {
-  "autor": "Len Rizzi (photographer)",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg"
- },
- "curry-garbanzos": {
-  "autor": "Simon Law (sfllaw) from Montréal, QC, Canada",
-  "lic": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg"
- },
- "hummus-casero": {
-  "autor": "Popo le Chien",
-  "lic": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Houmous.jpg"
- },
- "pollo-horno": {
-  "autor": "Evan Swigart from Chicago, USA",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg"
- },
- "pollo-wok": {
-  "autor": "Eli Hodapp from Naperville, United States",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Chopsueywithrice.jpg"
- },
- "croquetas-atun": {
-  "autor": "Jonathan Pincas from Leon, Spain",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Croquetas_Caseras_(7068664101).jpg"
- },
- "papas-rellenas": {
-  "autor": "Renee Comet (photographer)",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:BakedPotatoWithButter.jpg"
- },
- "berenjenas-parmesana": {
-  "autor": "Schellenberg",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Parmigiana_di_melanzane.jpg"
- },
- "verduras-horno": {
-  "autor": "Javier Lastras",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Escalivada_al_restaurant_Dolceta_2_(Barcelona).jpg"
- },
- "sopa-zapallo": {
-  "autor": "SoHome Jacaranda Lilau, So Home Recreation Club (蘇戶康樂會) / PropLuxurians Health Society (楹豐",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_Cream_Soup.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Shepherds-pie---2023-11-02.jpg"
  },
  "sopa-verduras": {
   "autor": "Katrin Morenz from Aachen, Deutschland",
   "lic": "CC BY-SA 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
  },
- "ensalada-caprese": {
-  "autor": "Rainer Zenz",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Caprese-1.jpg"
+ "tofu-salteado": {
+  "autor": "ankitmaru",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/281698f371/"
  },
- "ensalada-rusa": {
-  "autor": "Pannet",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%B0%D1%82_%D0%9E%D0%BB%D0%B8%D0%B2%D1%8C%D0%B5_03.jpg"
+ "fideos-crema": {
+  "autor": "midhun0928",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/4026a16b23/"
+ },
+ "tostada-palta": {
+  "autor": "Meg H",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Skinny-Fried-Egg-and-Avo-Toast-Perfect-breakfast-YUM_(35811881111).jpg"
+ },
+ "pizza-pan": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "bizcochuelo": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "panqueques": {
+  "autor": "jdaraya",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/6446b00bf8/"
+ },
+ "fideos-brocoli": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "galletitas-avena": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "fideos-tuco": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "galletitas-chips": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "tostado": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "pastafrola": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
  },
  "ensalada-pollo": {
-  "autor": "Geoff Peters from Vancouver, BC, Canada",
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "curry-garbanzos": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "torrijas": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "hummus-casero": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "paella-verduras": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "pizza-rapida": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "ravioles-salsa": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "arroz-leche": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "quesadillas": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "zapallitos-rellenos": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "carne-olla": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "chili-porotos": {
+  "autor": "Thriving Vegetarian",
   "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Caesar_salad_(2).jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Spicy_Veggie_Chili.jpg"
+ },
+ "guiso-lentejas": {
+  "autor": "demi",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lentejas_estilo_de_la_abuela.jpg"
+ },
+ "polenta-salsa": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
+ },
+ "revuelto-zapallitos": {
+  "autor": "Comunidad de HowToCook",
+  "lic": "Dominio público",
+  "url": "https://github.com/Anduin2017/HowToCook"
+ },
+ "mac-cheese": {
+  "autor": "Comunidad de HowToCook",
+  "lic": "Dominio público",
+  "url": "https://github.com/Anduin2017/HowToCook"
+ },
+ "scones": {
+  "autor": "Alpha from Melbourne, Australia",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Scones_Jam_Cream.jpg"
+ },
+ "berenjenas-parmesana": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "hamburguesas-lentejas": {
+  "autor": "Bruno Rocha",
+  "lic": "Dominio público",
+  "url": "https://github.com/rochacbruno/vegan_recipes"
+ },
+ "crumble-manzana": {
+  "autor": "Jonathan Harker",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:British_apple_crumble_01.jpg"
+ },
+ "papas-horno": {
+  "autor": "Joey Doll",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lemony_roasted_potatoes_(29307744858).jpg"
+ },
+ "brownies": {
+  "autor": "Ɱ",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG"
+ },
+ "torta-invertida": {
+  "autor": "leplatrem",
+  "lic": "CC0",
+  "url": "https://github.com/leplatrem/recettes"
+ },
+ "mousse-chocolate": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "ensalada-lentejas": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "verduras-horno": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "trufas-avena": {
+  "autor": "Stefan w~commonswiki",
+  "lic": "CC BY 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Chokladbollar.jpg"
+ },
+ "arroz-huevo": {
+  "autor": "Sharon Ang",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg"
+ },
+ "pollo-wok": {
+  "autor": "skoenig",
+  "lic": "Dominio público",
+  "url": "https://github.com/skoenig/kochbuch"
+ },
+ "tortilla-papas": {
+  "autor": "Tamorlan",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg"
+ },
+ "huevos-tomate": {
+  "autor": "Joe Mahoney",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Shakshuka1.jpg"
+ },
+ "bolognesa": {
+  "autor": "Ivan Vighetto",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg"
+ },
+ "carbonara": {
+  "autor": "Ed Hawco",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Classic-spaghetti-carbonara.jpg"
+ },
+ "ensalada-fideos": {
+  "autor": "TreblRebl (talk)",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pasta_salad.jpg"
+ },
+ "noquis-manteca": {
+  "autor": "Paoletta S.",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg"
+ },
+ "omelette-queso": {
+  "autor": "Paul Goyette",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Omelette_with_butter_and_tomatoes.jpg"
+ },
+ "pascualina": {
+  "autor": "DrTrumpet",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Torta_Pasqualina_(Ostertorte_aus_Ligurien).jpg"
+ },
+ "lasagna-verdura": {
+  "autor": "Jon Sullivan",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Lasagna_food.jpg"
+ },
+ "napolitana": {
+  "autor": "Horacio Cambeiro",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Milanesa_napolitana_argentina.jpg"
+ },
+ "milanesas-horno": {
+  "autor": "Federico L.",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_milanesa_of_Argentina.jpg"
+ },
+ "pizza-casera": {
+  "autor": "Missvain",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eataly_Las_Vegas_-_Feb_2019_-_Sarah_Stierch_12.jpg"
+ },
+ "pollo-horno": {
+  "autor": "Evan Swigart from Chicago, USA",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg"
+ },
+ "croquetas-atun": {
+  "autor": "Jonathan Pincas from Leon, Spain",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Croquetas_Caseras_(7068664101).jpg"
+ },
+ "hamburguesas-caseras": {
+  "autor": "Len Rizzi (photographer)",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg"
+ },
+ "papas-rellenas": {
+  "autor": "Renee Comet (photographer)",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:BakedPotatoWithButter.jpg"
+ },
+ "guiso-arroz": {
+  "autor": "Kobako",
+  "lic": "CC BY-SA 2.5",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Arroz-con-Pollo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "arroz-primavera": {
+  "autor": "Steven Depolo  from Grand Rapids, MI, USA",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bean_Rice_Salad.jpg"
+ },
+ "arroz-queso": {
+  "autor": "cyclonebill",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Risotto_med_citron_og_fennikel.jpg"
+ },
+ "bowl-quinoa": {
+  "autor": "Ella Olsson  from Stockholm, Sweden",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lemon_ginger_vegetable_quinoa_(31138224017).jpg"
+ },
+ "bunuelos-acelga": {
+  "autor": "Red-back spider",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Actual_spinach_fritters.jpg"
+ },
+ "coliflor-gratinada": {
+  "autor": "Andy / Andrew Fogg  from near Cambridge, UK",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cauliflower_cheese_(107549297).jpg"
+ },
+ "crema-brocoli": {
+  "autor": "Mecstone372",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Broccoli_soup_on_a_black_table.jpg"
+ },
+ "cuscus-verduras": {
+  "autor": "Laurhim",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Couscous_(74111).jpg"
+ },
+ "ensalada-rusa": {
+  "autor": "Carlosdisogra",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ensalada_rusa_argentina.JPG"
+ },
+ "helado-banana": {
+  "autor": "Sonia Goyal Jaipur",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chocolate_Banana_Ice_Cream_Recipe_By_Sonia_Goyal.jpg"
+ },
+ "merluza-horno": {
+  "autor": "Gerda Arendt",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bacalao_dish.jpg"
+ },
+ "pan-relleno": {
+  "autor": "やましこ",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Falafel_(49728839526).jpg"
  },
  "papas-huevo": {
   "autor": "Neo139",
   "lic": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Revuelto_gramajo.jpg"
  },
- "pan-relleno": {
-  "autor": "Burkhard Mücke",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Falafel_beim_Isarinselfest_M%C3%BCnchen_2.jpg"
- },
- "budin-banana": {
-  "autor": "Jsdo1980",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Banankaka.jpg"
- },
- "brownies": {
-  "autor": "Whitney",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Brownie_with_crumbs_on_plate.jpg"
- },
- "galletitas-avena": {
-  "autor": "Joe Foodie",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:High_Fiber_Oatmeal_Raisin_Chocolate_Chip_Cookies_detail.jpg"
- },
- "arroz-leche": {
-  "autor": "Eli123seo",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Arroz_con_leche.png"
- },
- "flan": {
-  "autor": "Amanda Coutinho",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_caramel_2.jpg"
- },
- "chocotorta": {
-  "autor": "Cooking Tips",
-  "lic": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Chocotorta_recipe.png"
- },
- "torrijas": {
-  "autor": "Javier Lastras from España/Spain",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Torrija_con_az%C3%BAcar.jpg"
- },
- "pastafrola": {
-  "autor": "Horacio Cambeiro",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Pastafrolas_artesanales_argentinas_(Argentina).jpg"
- },
- "mousse-chocolate": {
-  "autor": "Lu from Seattle, USA",
-  "lic": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Chocolate_coffee_mousse.jpg"
- },
- "crumble-manzana": {
-  "autor": "",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Crumble.jpg"
- },
  "peras-vino": {
-  "autor": "",
+  "autor": "User:MarkusHagenlocher",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Apfelkompott.jpg"
+ },
+ "pure-zapallo": {
+  "autor": "Eugene Kim  from San Francisco, USA",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cucurbita_maxima_Stuffed_Red_Kuri_Squash.jpg"
+ },
+ "risotto-hongos": {
+  "autor": "Elfer  at  English Wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bowl_of_mushroom_and_scallion_risotto.jpg"
+ },
+ "sopa-zapallo": {
+  "autor": "SoHome Jacaranda Lilau, So Home Recreation Club (蘇戶康樂會) / PropLuxurians Health Society (楹豐",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_Cream_Soup.jpg"
+ },
+ "souffle-calabaza": {
+  "autor": "Kolforn   ( Kolforn )    I'd appreciate if you could mail me",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2014-07-08_Budin_de_Zapallitos,_Cromer.JPG"
+ },
+ "tarta-atun": {
+  "autor": "Crimson king79",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tuna_and_spinach_pie.jpg"
+ },
+ "tarta-choclo": {
+  "autor": "Wesley Fryer",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breakfast_Quiche_-_50775882326.jpg"
+ },
+ "tarta-jyq": {
+  "autor": "Katrin Gilger",
   "lic": "CC BY-SA 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Compote.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Bacon-Lauch-Quiche_(5352061773).jpg"
+ },
+ "tarta-zapallitos": {
+  "autor": "PAr Antoine.",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tarte_aux_courgettes.JPG"
+ },
+ "tortilla-verdura": {
+  "autor": "Karen and Brad Emerson",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Potato_and_chard_fritatta_(4432998866).jpg"
+ },
+ "fideos-ajo": {
+  "autor": "Bairuilong",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+ },
+ "manzanas-horno": {
+  "autor": "Brücke-Osteuropa",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brat%C3%A4pfel_1.JPG"
+ },
+ "bondiola-cerveza": {
+  "autor": "Anagoria",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20250720_Raxo_con_patatas_at_Restaurant_O_Poleiro_in_Combarro_anagoria.jpg"
+ },
+ "garbanzos-espinaca": {
+  "autor": "mehrazmorshed",
+  "lic": "CC0",
+  "url": "https://wordpress.org/photos/photo/88963985ec/"
+ },
+ "mugcake": {
+  "autor": "Comunidad de public-domain-recipes",
+  "lic": "Dominio público",
+  "url": "https://github.com/ronaldl29/public-domain-recipes"
  }
 }

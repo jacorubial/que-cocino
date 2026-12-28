@@ -15,7 +15,7 @@ En https://supabase.com/dashboard, proyecto `gulaagxuttempjupbfli`, el mismo de 
 
 ## Heladera compartida
 
-*Menú* → *Heladera compartida* genera un link. Quien lo abre pone su nombre, marca si es vegetariana/o, instala la app y queda en la misma heladera. Quien tenga el link puede ver y cambiar todo, así que se manda solo a la casa.
+*Menú* → *Heladera compartida* genera un link. Quien lo abre pone su nombre, contesta cómo come (de todo, vegetariana, vegana, celíaca), instala la app y queda en la misma heladera. Quien tenga el link puede ver y cambiar todo, así que se manda solo a la casa.
 
 Entran hasta 20 heladeras en la base y cada una puede hacer 80 consultas a la IA por día. Los dos números están en `base.sql`.
 
