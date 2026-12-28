@@ -25,7 +25,7 @@ button:disabled { opacity: .6; cursor: default; }
 #app { max-width: 760px; margin: 0 auto; padding: 18px 16px 0; display: grid; gap: 20px; }
 #app > * { min-width: 0; }
 .firma { padding: 44px 16px 0; text-align: center; }
-.firma img { display: block; width: 132px; height: auto; margin: 0 auto; }
+.firma img { display: block; width: 112px; height: auto; margin: 0 auto; }
 
 .encabezado { display: flex; align-items: flex-start; gap: 12px; } .encabezado > div { flex: 1; } .encabezado p { color: var(--gris); margin-top: 5px; }
 .redondo { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); display: grid; place-items: center; flex: none; }
