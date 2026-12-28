@@ -1,0 +1,690 @@
+# @id|Nombre|S o D|minutos|dificultad 1-3|porciones|equipo (h horno, m microondas, l licuadora, s sartén, o olla)|búsqueda de foto|marcas (v vianda, m merienda, c clásico)
+# = ingredientes: nombre:cantidad  (? al final: opcional; a/b: sirve cualquiera)
+# > paso {minutos de temporizador}
+# ~ carnes que saca la versión veggie | cómo se hace | qué usa en su lugar (a/b: sirve cualquiera)
+@tortilla-papas|Tortilla de papas|S|40|2|2|s|spanish tortilla potato omelette|vc
+=papa:3;huevo:4;cebolla:1;aceite:1/2 taza;sal
+>Pelá las papas y cortalas en rodajas finas. Cortá la cebolla en tiras.
+>Cociná todo en la sartén con el aceite, a fuego medio-bajo y con sal, hasta que la papa se rompa al pincharla. {18}
+>Colá el aceite. Mezclá las papas con los huevos batidos y dejá reposar 5 minutos. {5}
+>Volcá la mezcla en una sartén chica bien caliente con apenas aceite y bajá el fuego. {5}
+>Dala vuelta con un plato y cocinala del otro lado. {4}
+@tortilla-verdura|Tortilla de acelga o espinaca|S|30|1|2|s|spinach omelette frittata|v
+=acelga/espinaca:1 atado;huevo:3;cebolla:1;queso rallado:2 cucharadas?;aceite:2 cucharadas;sal
+>Lavá bien las hojas y cocinalas en una sartén tapada solo con el agua que les quedó. {4}
+>Escurrilas apretando fuerte y picalas.
+>Dorá la cebolla picada en aceite. {6}
+>Mezclá todo con los huevos batidos, el queso y sal.
+>Cociná a fuego medio-bajo hasta que se despegue el borde. {5}
+>Dala vuelta con un plato y terminá la cocción. {3}
+@revuelto-zapallitos|Revuelto de zapallitos|S|20|1|2|s|scrambled eggs zucchini|c
+=zapallito:3;cebolla:1;huevo:3;queso rallado:2 cucharadas?;aceite:1 cucharada;sal;pimienta
+>Cortá la cebolla y los zapallitos en cubos chicos.
+>Dorá la cebolla en el aceite. {5}
+>Sumá los zapallitos con sal y cociná destapado, para que se evapore el agua. {8}
+>Agregá los huevos y revolvé a fuego bajo hasta que cuajen. {2}
+>Terminá con queso y pimienta.
+@omelette-queso|Omelette de jamón y queso|S|10|1|1|s|ham cheese omelette|c
+=huevo:2;queso en fetas/queso cremoso/mozzarella:40 g;jamón:1 feta;manteca/aceite:1 cucharadita;sal
+~jamón|Cambiá el jamón por tomate en cubitos o champiñones dorados.|tomate/champiñones
+>Batí los huevos con una pizca de sal.
+>Calentá la manteca en la sartén a fuego medio y volcá el huevo.
+>Cuando el borde esté firme, poné el jamón y el queso en una mitad. {2}
+>Doblalo y dejalo hasta que se funda el queso. {1}
+@huevos-tomate|Huevos en salsa de tomate|S|25|1|2|s|shakshuka|
+=puré de tomate:1 lata;huevo:4;cebolla:1;ajo:1 diente;morrón:1/2?;pimentón:1 cucharadita;aceite:2 cucharadas;sal;pan:para mojar?
+>Dorá la cebolla, el morrón y el ajo picados. {7}
+>Sumá el pimentón, el tomate y sal, y dejá espesar. {8}
+>Hacé cuatro huecos en la salsa y poné un huevo en cada uno.
+>Tapá hasta que la clara esté firme. {5}
+@arroz-huevo|Arroz salteado con huevo y verduras|S|25|1|2|so|egg fried rice|v
+=arroz:1 taza;huevo:2;zanahoria:1;cebolla de verdeo/cebolla:1;arvejas:1/2 taza?;salsa de soja:2 cucharadas;aceite:2 cucharadas
+>Cociná el arroz en agua con sal, colalo y extendelo en un plato para que se enfríe. {15}
+>Batí los huevos, hacelos revueltos en la sartén y reservalos. {2}
+>Salteá la zanahoria rallada y el verdeo a fuego fuerte. {3}
+>Sumá el arroz, las arvejas, la soja y el huevo, y salteá todo junto. {3}
+@guiso-arroz|Guiso de arroz con pollo|S|45|2|4|o|arroz con pollo stew|vc
+=pollo:500 g;arroz:1 y 1/2 taza;cebolla:1;morrón:1;zanahoria:1;puré de tomate:1/2 taza;caldo:3 tazas;arvejas:1/2 taza?;aceite:2 cucharadas;sal;pimentón
+~pollo|Cambiá el pollo por garbanzos cocidos, que van junto con el arroz.|garbanzos
+>Cortá el pollo en cubos, doralo en la olla y retiralo. {6}
+>En la misma olla cociná la cebolla, el morrón y la zanahoria picados. {7}
+>Sumá el tomate, el pimentón, el pollo y el caldo caliente. {10}
+>Agregá el arroz y cociná a fuego bajo hasta que esté tierno y el pollo no tenga nada rosado adentro. {18}
+>Mezclá las arvejas, apagá y dejá reposar tapado. {5}
+@risotto-hongos|Risotto fácil de champiñones|S|40|2|2|os|mushroom risotto|
+=arroz:1 taza;champiñones:200 g;cebolla:1;caldo:4 tazas;queso rallado:1/2 taza;manteca:1 cucharada;vino:1/4 taza?;aceite:1 cucharada
+>Calentá el caldo y dejalo a fuego mínimo.
+>Dorá los champiñones fileteados en la sartén y reservalos. {7}
+>En la olla cociná la cebolla picada en aceite. Sumá el arroz y revolvé 1 minuto. {5}
+>Echá el vino y dejá que se evapore. Agregá el caldo de a un cucharón, revolviendo seguido. {20}
+>Fuera del fuego, mezclá con los champiñones, el queso y la manteca. {2}
+@arroz-primavera|Ensalada de arroz|S|25|1|3|o|rice salad vegetables|v
+=arroz:1 taza;huevo:2;tomate:1;choclo:1 lata;arvejas:1/2 lata?;aceitunas:un puñado?;zanahoria:1;mayonesa:2 cucharadas?;aceite;limón/vinagre:1 cucharada;sal
+>Herví el arroz con sal, colalo y enfrialo rápido extendido en una fuente. {15}
+>Herví los huevos, enfrialos en agua y picalos. {10}
+>Cortá el tomate en cubos y rallá la zanahoria.
+>Mezclá todo con el aderezo que prefieras y guardalo en la heladera.
+@arroz-queso|Arroz cremoso con queso|S|20|1|2|o|creamy cheese rice|
+=arroz:1 taza;queso cremoso/mozzarella/queso crema:100 g;manteca:1 cucharada;queso rallado:2 cucharadas?;sal;pimienta
+>Herví el arroz en agua con sal. {15}
+>Colalo dejando un poquito del agua y volvelo a la olla.
+>Con el fuego apagado, mezclá con la manteca y el queso hasta que se derrita. {2}
+>Terminá con pimienta y queso rallado.
+@torrejas-arroz|Torrejas de arroz|S|20|1|2|s|rice fritters|
+=arroz:2 tazas, ya cocido;huevo:2;harina/pan rallado:3 cucharadas;queso rallado:3 cucharadas;perejil?;aceite:4 cucharadas;sal
+>Mezclá el arroz frío con los huevos, la harina, el queso, el perejil y sal.
+>Calentá el aceite y poné cucharadas de la mezcla, aplastándolas un poco.
+>Doralas de un lado sin moverlas. {4}
+>Dalas vuelta, doralas y escurrilas en papel. {3}
+@paella-verduras|Arroz amarillo con verduras|S|40|2|3|s|vegetable paella|
+=arroz:1 y 1/2 taza;morrón:1;zapallito:1;cebolla:1;chauchas/arvejas:1 taza;caldo:3 tazas;tomate/puré de tomate:1;pimentón:1 cucharadita;curry:1/2 cucharadita?;aceite:3 cucharadas;limón?
+>Dorá la cebolla y el morrón picados en una sartén grande. {6}
+>Sumá el zapallito, las chauchas y el tomate. {6}
+>Agregá el arroz, el pimentón y el curry, y revolvé un minuto.
+>Echá el caldo caliente y no revuelvas más. Cociná a fuego medio-bajo. {18}
+>Apagá, tapá con un repasador y dejá reposar. Serví con limón. {5}
+@carbonara|Fideos a la carbonara|S|20|2|2|os|spaghetti carbonara|c
+=fideos:200 g;panceta:100 g;huevo:3;queso rallado:1/2 taza;pimienta;sal
+~panceta|Dorá champiñones o zapallito en cubos con una pizca de pimentón en lugar de la panceta.|champiñones/zapallito
+>Poné a hervir agua con sal y cociná los fideos el tiempo que dice el paquete. {9}
+>Mientras, dorá la panceta en cubitos sin aceite, hasta que esté crocante. {6}
+>Batí los huevos con el queso y mucha pimienta.
+>Guardá media taza del agua de los fideos y colalos.
+>Fuera del fuego, mezclá los fideos con la panceta, el huevo y un chorrito de esa agua, revolviendo rápido para que quede cremoso. {1}
+@fideos-tuco|Fideos con tuco|S|35|1|3|o|spaghetti tomato sauce|vc
+=fideos:300 g;puré de tomate:1 caja;cebolla:1;ajo:2 dientes;zanahoria:1?;orégano;aceite:2 cucharadas;azúcar:1 pizca?;queso rallado?
+>Dorá la cebolla, el ajo y la zanahoria rallada. {7}
+>Sumá el tomate, el orégano, sal y la pizca de azúcar. Cociná a fuego bajo. {20}
+>Herví los fideos en agua con sal. {9}
+>Mezclalos con la salsa y terminá con queso.
+@bolognesa|Fideos con bolognesa|S|50|2|4|o|spaghetti bolognese|vc
+=fideos:400 g;carne picada:400 g;puré de tomate:1 caja;cebolla:1;zanahoria:1;ajo:2 dientes;orégano;aceite:2 cucharadas;sal;queso rallado?
+~carne picada|Cambiá la carne por 2 tazas de lentejas cocidas, que van junto con el tomate.|lentejas
+>Cociná la cebolla, la zanahoria y el ajo bien picados. {7}
+>Sumá la carne y separala con la cuchara hasta que no quede rosada. {8}
+>Agregá el tomate, el orégano y sal, y cociná a fuego bajo. {25}
+>Herví los fideos en agua con sal. {9}
+>Serví con la salsa por encima y queso.
+@fideos-ajo|Fideos con ajo y aceite|S|15|1|2|os|spaghetti aglio e olio|
+=fideos:200 g;ajo:4 dientes;aceite:5 cucharadas;pimentón:1/2 cucharadita?;perejil;queso rallado?;sal
+>Herví los fideos en agua con sal. Guardá media taza de esa agua. {9}
+>Calentá el aceite a fuego bajo con el ajo en láminas, sin que se queme. {3}
+>Sumá el pimentón, los fideos y un chorro del agua guardada. Mezclá fuerte. {1}
+>Terminá con perejil y queso.
+@fideos-crema|Fideos con crema, jamón y champiñones|S|20|1|2|os|pasta cream mushroom ham|
+=fideos:200 g;crema:200 ml;champiñones:150 g;jamón:100 g;ajo:1 diente;queso rallado:3 cucharadas;aceite:1 cucharada;sal;pimienta
+~jamón|Sacá el jamón y usá el doble de champiñones.|
+>Herví los fideos en agua con sal. {9}
+>Dorá los champiñones fileteados con el ajo. {6}
+>Sumá el jamón en tiras y la crema, y dejá que espese a fuego bajo. {4}
+>Mezclá con los fideos y el queso.
+@fideos-brocoli|Fideos con brócoli|S|20|1|2|os|pasta broccoli|v
+=fideos:200 g;brócoli:1;ajo:2 dientes;queso rallado:1/2 taza;aceite:3 cucharadas;limón?;sal
+>Poné a hervir agua con sal y agregá los fideos.
+>Cuando falten 4 minutos para que estén, sumá el brócoli en ramitos a la misma olla. {9}
+>Colá todo y guardá un poco del agua.
+>Dorá el ajo en el aceite, agregá los fideos con el brócoli y aplastá un poco los ramitos. {3}
+>Mezclá con el queso y un chorrito del agua.
+@mac-cheese|Fideos con queso al horno|S|40|2|4|oh|baked macaroni and cheese|
+=fideos:300 g;leche:500 ml;manteca:2 cucharadas;harina:2 cucharadas;queso cremoso/mozzarella/queso en fetas:200 g;pan rallado:3 cucharadas?;nuez moscada?;sal
+>Herví los fideos 2 minutos menos de lo que dice el paquete. {7}
+>Derretí la manteca, mezclá la harina y cociná un minuto revolviendo.
+>Agregá la leche de a poco, batiendo, hasta que espese. {6}
+>Sumá sal, nuez moscada y el queso hasta que se funda.
+>Mezclá con los fideos, pasá a una fuente y cubrí con pan rallado.
+>Llevá al horno fuerte hasta que se dore. {15}
+@noquis-manteca|Ñoquis de papa caseros|S|60|3|4|o|gnocchi|c
+=papa:1 kg;harina:250 g;huevo:1;puré de tomate/crema:1 caja;queso rallado?;sal
+>Herví las papas con cáscara hasta que estén tiernas. {30}
+>Pelalas y hacé un puré liso. Dejalo entibiar.
+>Mezclá con el huevo, sal y la harina, sin amasar de más.
+>Hacé choricitos, cortalos y pasalos por un tenedor.
+>Herví agua con sal y cocinalos de a tandas hasta que floten. {3}
+>Servilos con la salsa caliente y queso.
+@ravioles-salsa|Ravioles con salsa rosa|S|25|1|2|o|ravioli pink sauce|
+=ravioles:1 plancha;puré de tomate:1/2 caja;crema:100 ml;cebolla:1/2;aceite:1 cucharada;queso rallado?;sal
+>Dorá la cebolla picada. {5}
+>Sumá el tomate con sal y cociná a fuego bajo. {10}
+>Agregá la crema y dejala un par de minutos. {2}
+>Herví los ravioles hasta que suban, según el paquete. {5}
+>Servilos con la salsa y queso.
+@ensalada-fideos|Ensalada fría de fideos|S|20|1|3|o|cold pasta salad|v
+=fideos:250 g;tomate:2;atún:1 lata;choclo:1/2 lata?;aceitunas:un puñado?;queso cremoso/mozzarella:80 g;aceite:3 cucharadas;vinagre/limón:1 cucharada;sal;orégano
+~atún|Cambiá el atún por garbanzos o huevo duro.|garbanzos/huevo
+>Herví los fideos y enfrialos con agua fría. {9}
+>Cortá el tomate y el queso en cubos.
+>Mezclá todo con el atún escurrido, el choclo y las aceitunas.
+>Condimentá y llevá a la heladera hasta comer.
+@lasagna-verdura|Lasagna de verdura|S|70|3|4|oh|vegetable lasagna|v
+=masa de lasagna:1 paquete;espinaca/acelga:2 atados;ricota:400 g;puré de tomate:1 caja;mozzarella/queso cremoso:250 g;cebolla:1;queso rallado:1/2 taza;nuez moscada?;aceite;sal
+>Cociná las hojas lavadas en una olla tapada, escurrilas muy bien y picalas. {4}
+>Mezclalas con la ricota, sal y nuez moscada.
+>Hacé una salsa con la cebolla dorada y el tomate. {15}
+>Armá en una fuente: salsa, masa, relleno y queso. Repetí y terminá con salsa y queso.
+>Tapá con aluminio y cociná en horno medio. {25}
+>Destapá y dejá gratinar. {15}
+>Esperá antes de cortar, para que no se desarme. {10}
+@milanesas-horno|Milanesas al horno con puré|S|50|1|2|ho|milanesa mashed potatoes|c
+=milanesa:4;papa:4;leche:1/2 taza;manteca:1 cucharada;aceite;sal;limón?
+~milanesa|Usá milanesas de soja o de berenjena, con el mismo puré.|milanesa de soja/berenjena
+>Prendé el horno fuerte y aceitá una placa.
+>Herví las papas peladas y cortadas, con sal. {20}
+>Poné las milanesas en la placa con un chorrito de aceite y cocinalas. {12}
+>Dalas vuelta y terminalas hasta que estén bien cocidas adentro. {10}
+>Pisá las papas con la manteca y la leche caliente.
+@mila-berenjena|Milanesas de berenjena|S|40|2|3|h|breaded eggplant cutlets|v
+=berenjena:2;huevo:2;pan rallado:1 y 1/2 taza;queso rallado:3 cucharadas?;ajo:1 diente?;perejil?;aceite:4 cucharadas;sal
+>Cortá las berenjenas en rodajas de 1 cm, salalas y dejalas en un colador. {15}
+>Enjuagalas y secalas bien.
+>Batí los huevos con ajo y perejil. Mezclá el pan rallado con el queso.
+>Pasá cada rodaja por huevo y por pan rallado, apretando.
+>Horneá en placa aceitada, a horno fuerte. {12}
+>Dalas vuelta y doralas del otro lado. {10}
+@napolitana|Milanesa napolitana|S|35|1|2|h|milanesa napolitana|c
+=milanesa:2;puré de tomate:1/2 taza;jamón:2 fetas;mozzarella/queso cremoso:150 g;orégano;aceite
+~milanesa,jamón|Usá milanesa de soja o de berenjena y cambiá el jamón por rodajas de tomate.|milanesa de soja/berenjena
+>Horneá las milanesas en placa aceitada, a horno fuerte. {12}
+>Dalas vuelta y cocinalas del otro lado. {8}
+>Cubrilas con tomate, jamón, queso y orégano.
+>Volvé a llevarlas al horno hasta que se funda el queso. {6}
+@tarta-jyq|Tarta de jamón y queso|S|50|1|4|h|ham and cheese quiche|vc
+=tapa de tarta:2;jamón:200 g;queso cremoso/mozzarella:300 g;huevo:3;tomate:1?;orégano
+~jamón|Cambiá el jamón por choclo, o por cebolla dorada.|choclo/cebolla
+>Prendé el horno a temperatura media y poné una tapa en la tartera.
+>Batí los huevos y mezclalos con el jamón y el queso picados.
+>Rellená, sumá el tomate en rodajas y cubrí con la otra tapa. Cerrá el borde y pinchala.
+>Horneá hasta que esté dorada. {35}
+>Dejala descansar antes de cortar. {10}
+@tarta-zapallitos|Tarta de zapallitos|S|60|1|4|sh|zucchini quiche tart|vc
+=tapa de tarta:1;zapallito:4;cebolla:1;huevo:3;queso cremoso/mozzarella:150 g;queso rallado:2 cucharadas;aceite:2 cucharadas;sal;nuez moscada?
+>Dorá la cebolla picada. {6}
+>Sumá los zapallitos en cubos con sal y cociná destapado hasta que no tengan agua. {12}
+>Dejá entibiar y mezclá con los huevos, los quesos y la nuez moscada.
+>Volcá sobre la masa en una tartera.
+>Horneá a temperatura media hasta que esté firme y dorada. {35}
+@pascualina|Pascualina|S|70|2|6|oh|torta pascualina|vc
+=tapa de tarta:2;acelga/espinaca:2 atados;cebolla:1;huevo:6;queso rallado:1/2 taza;ricota:200 g?;nuez moscada;aceite;sal
+>Cociná las hojas lavadas en una olla tapada. Escurrí apretando fuerte y picá. {5}
+>Dorá la cebolla y mezclala con la verdura, 2 huevos, los quesos, sal y nuez moscada. {6}
+>Poné una tapa en la tartera y rellená.
+>Hacé 4 huecos y poné un huevo crudo en cada uno.
+>Cubrí con la otra tapa, cerrá el borde y pinchá apenas.
+>Horneá a temperatura media hasta que esté dorada. {45}
+@tarta-choclo|Tarta de choclo|S|55|1|4|sh|corn tart quiche|v
+=tapa de tarta:2;choclo:2 latas;cebolla:1;morrón:1/2?;huevo:2;queso cremoso/mozzarella:150 g;leche:1/2 taza;maicena:1 cucharada;aceite:1 cucharada;sal
+>Dorá la cebolla y el morrón picados. {7}
+>Sumá el choclo y la leche con la maicena disuelta. Revolvé hasta que espese. {4}
+>Fuera del fuego, mezclá con los huevos y el queso.
+>Rellená la masa y tapá con la otra. Pinchala.
+>Horneá a temperatura media. {35}
+@tarta-atun|Tarta de atún|S|55|1|4|sh|tuna pie quiche|v
+=tapa de tarta:2;atún:2 latas;cebolla:2;tomate:1;huevo:3;aceitunas:un puñado?;aceite;sal
+>Dorá las cebollas en tiras. {8}
+>Mezclalas con el atún escurrido, el tomate en cubos, las aceitunas y 2 huevos batidos.
+>Rellená la masa, tapá, cerrá el borde y pintá con el otro huevo.
+>Horneá a temperatura media hasta que esté dorada. {35}
+@empanadas-carne|Empanadas de carne|S|70|2|4|sh|empanadas argentinas|c
+=tapas de empanada:12;carne picada:500 g;cebolla:2;morrón:1/2?;huevo:3;aceitunas:12?;comino:1 cucharadita;pimentón:1 cucharadita;aceite:2 cucharadas;sal
+~carne picada|Reemplazá la carne por lentejas cocidas con los mismos condimentos.|lentejas
+>Herví 2 huevos y picalos. {10}
+>Cociná la cebolla y el morrón picados. {8}
+>Sumá la carne, el comino, el pimentón y sal, hasta que no quede rosada. {8}
+>Dejá enfriar del todo y mezclá con el huevo y las aceitunas.
+>Rellená las tapas, cerrá con repulgue y pintá con huevo batido.
+>Horneá a horno fuerte hasta que estén doradas. {18}
+@empanadas-jyq|Empanadas de queso y cebolla|S|40|1|4|sh|cheese onion empanadas|c
+=tapas de empanada:12;mozzarella/queso cremoso:350 g;cebolla:2;orégano;aceite:1 cucharada;huevo:1?;sal
+>Cociná las cebollas en tiras a fuego bajo hasta que estén blandas. Dejalas enfriar. {12}
+>Mezclalas con el queso en cubos y el orégano.
+>Rellená las tapas sin cargarlas demasiado y cerralas bien.
+>Pintalas con huevo y horneá a horno fuerte. {15}
+@pizza-casera|Pizza casera|S|90|2|3|h|homemade pizza mozzarella|c
+=harina:500 g;levadura:1 sobre;agua:300 ml;aceite:3 cucharadas;sal:2 cucharaditas;puré de tomate:1/2 caja;mozzarella/queso cremoso:300 g;orégano
+>Mezclá la harina con la levadura y la sal. Sumá el agua tibia y el aceite.
+>Amasá hasta que esté lisa. {8}
+>Tapala y dejala levar en un lugar tibio, hasta que duplique. {45}
+>Estirala en una placa aceitada, cubrila con tomate y prendé el horno al máximo.
+>Horneá la masa con el tomate. {12}
+>Sumá el queso y el orégano, y volvé al horno hasta que burbujee. {8}
+@pizza-rapida|Pizza rápida en sartén|S|20|1|1|s|pan pizza skillet|
+=harina leudante:1 taza;yogur/leche/agua:1/2 taza;puré de tomate:4 cucharadas;mozzarella/queso cremoso:100 g;orégano;aceite:1 cucharada;sal
+>Mezclá la harina con sal y el yogur hasta que se forme un bollo.
+>Estiralo del tamaño de la sartén.
+>Cocinalo en la sartén aceitada, a fuego medio-bajo. {5}
+>Dalo vuelta, poné el tomate, el queso y el orégano, y tapá hasta que se funda. {6}
+@pizza-pan|Pizzetas de pan|S|12|1|1|hm|toast pizza bread|m
+=pan lactal/pan/pan árabe:3 rodajas;puré de tomate:3 cucharadas;mozzarella/queso cremoso/queso en fetas:80 g;tomate:1/2?;orégano
+>Tostá apenas el pan.
+>Cubrilo con el tomate, el queso y el orégano.
+>Llevalo a horno fuerte hasta que se funda el queso. En microondas alcanza con 1 minuto. {6}
+@tostado|Tostado de jamón y queso|S|8|1|1|s|grilled ham and cheese sandwich|mc
+=pan lactal/pan árabe:2 rodajas;jamón:2 fetas;queso en fetas/queso cremoso:2 fetas;manteca:1 cucharadita?
+~jamón|Cambiá el jamón por tomate en rodajas.|tomate
+>Armá el sándwich y untá apenas la manteca por afuera.
+>Tostalo en la sartén a fuego bajo, apretándolo con una espátula. {3}
+>Dalo vuelta y esperá a que se funda el queso. {3}
+@wrap-pollo|Wraps de pollo y verduras|S|25|1|2|s|chicken wrap|v
+=tortillas de trigo:4;pollo:300 g;lechuga:unas hojas;tomate:1;zanahoria:1?;queso crema/mayonesa:2 cucharadas;aceite:1 cucharada;sal;pimentón
+~pollo|Cambiá el pollo por garbanzos dorados con pimentón.|garbanzos
+>Cortá el pollo en tiras y condimentalo.
+>Cocinalo a fuego fuerte hasta que esté dorado y nada rosado adentro. {8}
+>Calentá las tortillas unos segundos por lado.
+>Untalas, rellenalas con el pollo y las verduras y enrollalas.
+@tacos-porotos|Tacos de porotos|S|20|1|2|s|bean tacos|
+=tortillas de trigo:4;porotos:1 lata;cebolla:1;morrón:1/2;tomate:1;palta:1?;comino:1/2 cucharadita;pimentón;queso cremoso/queso en fetas:50 g?;limón?;aceite
+>Dorá la cebolla y el morrón. {6}
+>Sumá los porotos escurridos, el comino y el pimentón, y aplastalos un poco. {6}
+>Cortá el tomate y la palta en cubos, con limón y sal.
+>Calentá las tortillas y armá los tacos.
+@quesadillas|Quesadillas|S|12|1|1|s|quesadilla|
+=tortillas de trigo:2;queso cremoso/mozzarella/queso en fetas:100 g;tomate:1/2?;cebolla de verdeo/cebolla:1?
+>Poné el queso, el tomate y el verdeo en la mitad de cada tortilla.
+>Doblalas y cocinalas en la sartén seca a fuego medio. {3}
+>Dalas vuelta y dejalas hasta que se funda el queso. {2}
+@hamburguesas-lentejas|Hamburguesas de lentejas|S|35|2|4|sl|lentil burger patties|v
+=lentejas:2 tazas, ya cocidas;cebolla:1;ajo:1 diente;zanahoria:1;pan rallado/avena:1/2 taza;huevo:1;comino:1/2 cucharadita;aceite:3 cucharadas;sal
+>Dorá la cebolla, el ajo y la zanahoria rallada. {7}
+>Procesá apenas las lentejas bien escurridas, o pisalas con un tenedor.
+>Mezclá todo con el pan rallado, el huevo y los condimentos.
+>Formá las hamburguesas y enfrialas para que no se rompan. {10}
+>Doralas en aceite. {4}
+>Dalas vuelta con cuidado. {4}
+@hamburguesas-caseras|Hamburguesas caseras|S|20|1|2|s|homemade hamburger|c
+=carne picada:400 g;pan de hamburguesa:2;queso en fetas/queso cremoso:2 fetas?;lechuga?;tomate:1?;sal;pimienta;aceite
+~carne picada|Usá hamburguesas de lentejas o de garbanzos.|milanesa de soja/lentejas/garbanzos
+>Formá dos medallones sin apretar demasiado la carne.
+>Salalos y cocinalos en la sartén bien caliente. {4}
+>Dalos vuelta y poné el queso. Tienen que quedar bien cocidos en el centro. {5}
+>Tostá los panes y armalas.
+@guiso-lentejas|Guiso de lentejas|S|60|2|4|o|lentil stew chorizo|vc
+=lentejas:2 tazas;cebolla:1;zanahoria:2;papa:2;morrón:1/2;puré de tomate:1/2 caja;chorizo:1;ajo:1 diente;pimentón:1 cucharadita;caldo:1 litro;aceite;sal
+~chorizo|Sacá el chorizo y sumá zapallo en cubos y una pizca más de pimentón.|
+>Dorá la cebolla, el morrón, el ajo y el chorizo en rodajas. {8}
+>Sumá la zanahoria y la papa en cubos, el pimentón y el tomate.
+>Agregá las lentejas secas enjuagadas y el caldo. Cociná a fuego bajo. {40}
+>Salá al final. Si usás lentejas de lata, sumalas en los últimos 10 minutos.
+@ensalada-lentejas|Ensalada de lentejas|S|15|1|2|-|lentil salad|v
+=lentejas:1 lata;tomate:1;cebolla/cebolla de verdeo:1/2;zanahoria:1?;huevo:2?;perejil?;aceite:2 cucharadas;limón/vinagre:1 cucharada;sal
+>Enjuagá y escurrí las lentejas.
+>Picá el tomate y la cebolla, y rallá la zanahoria.
+>Si querés sumar huevo duro, hervilo. {10}
+>Mezclá todo y condimentá.
+@garbanzos-espinaca|Garbanzos con espinaca|S|25|1|2|s|chickpea spinach stew|v
+=garbanzos:1 lata;espinaca/acelga:1 atado;cebolla:1;ajo:2 dientes;puré de tomate:1/2 taza;comino:1/2 cucharadita;pimentón:1 cucharadita;aceite:2 cucharadas;sal
+>Dorá la cebolla y el ajo. {6}
+>Sumá el comino, el pimentón y el tomate. {5}
+>Agregá los garbanzos escurridos y un chorrito de agua. {6}
+>Incorporá la espinaca y revolvé hasta que se achique. {3}
+@curry-garbanzos|Curry de garbanzos|S|35|1|3|o|chickpea curry|v
+=garbanzos:2 latas;leche de coco/crema:1 lata;puré de tomate:1/2 taza;cebolla:1;ajo:2 dientes;jengibre:1 cucharadita?;curry:1 cucharada;arroz:1 taza?;aceite:2 cucharadas;sal
+>Dorá la cebolla, el ajo y el jengibre. {7}
+>Sumá el curry y revolvé 30 segundos.
+>Agregá el tomate, los garbanzos y la leche de coco. Cociná a fuego bajo. {15}
+>Mientras, herví el arroz. {15}
+>Ajustá la sal y serví.
+@hummus-casero|Hummus|S|10|1|4|l|hummus|m
+=garbanzos:1 lata;limón:1;ajo:1 diente;aceite:3 cucharadas;semillas:2 cucharadas?;comino:1/2 cucharadita;sal
+>Escurrí los garbanzos y guardá un poco del líquido.
+>Procesá todo hasta que quede liso, aflojando con ese líquido. {3}
+>Serví con aceite y pimentón por encima.
+@chili-porotos|Chili de porotos|S|40|1|4|o|vegetarian chili beans|v
+=porotos:2 latas;puré de tomate:1 caja;cebolla:1;morrón:1;ajo:2 dientes;choclo:1 lata?;comino:1 cucharadita;pimentón:1 cucharadita;aceite:2 cucharadas;sal;arroz:1 taza?
+>Dorá la cebolla, el morrón y el ajo. {8}
+>Sumá los condimentos, el tomate, los porotos y el choclo. {25}
+>Mientras, herví el arroz para acompañar. {15}
+>Dejá que espese y ajustá la sal.
+@pollo-horno|Pollo al horno con papas|S|70|1|3|h|roast chicken potatoes|c
+=pollo:3 pata muslo;papa:4;cebolla:1;limón:1;ajo:3 dientes;orégano;pimentón;aceite:3 cucharadas;sal
+>Prendé el horno fuerte.
+>Cortá las papas y la cebolla en gajos y mezclalas con aceite, sal y pimentón.
+>Poné el pollo encima, con sal, ajo, orégano y limón.
+>Horneá sin tapar. {35}
+>Mové las papas y seguí hasta que el pollo suelte jugo transparente y no esté rosado junto al hueso. {25}
+@pollo-mostaza|Pollo a la mostaza|S|25|1|2|s|chicken mustard cream sauce|
+=pollo:2 supremas;mostaza:2 cucharadas;crema:150 ml;cebolla:1;aceite:1 cucharada;sal;pimienta
+>Cortá las supremas al medio, a lo ancho, para que queden finas. Salalas.
+>Doralas de los dos lados y retiralas. {8}
+>En la misma sartén cociná la cebolla. {5}
+>Sumá la mostaza y la crema, y volvé a poner el pollo hasta que esté bien cocido. {7}
+@pollo-wok|Salteado de pollo y verduras|S|25|1|2|s|chicken vegetable stir fry|v
+=pollo:300 g;zanahoria:1;morrón:1;cebolla:1;zapallito/brócoli:1;salsa de soja:3 cucharadas;maicena:1 cucharadita?;aceite:2 cucharadas;arroz:1 taza?
+~pollo|Usá tofu bien seco y dorado, o una taza de garbanzos.|tofu/garbanzos
+>Poné a hervir el arroz, si lo vas a servir con arroz. {15}
+>Dorá el pollo en tiras a fuego fuerte hasta que esté cocido, y retiralo. {7}
+>Salteá las verduras en tiras, que queden firmes. {6}
+>Volvé el pollo con la soja y la maicena disuelta en un poco de agua. {2}
+@pastel-papa|Pastel de papa|S|70|2|4|osh|shepherd's pie|vc
+=papa:1 kg;carne picada:500 g;cebolla:2;huevo:2?;aceitunas:un puñado?;leche:1/2 taza;manteca:2 cucharadas;queso rallado:3 cucharadas;pimentón;comino;aceite;sal
+~carne picada|Reemplazá la carne por lentejas cocidas, o por champiñones y zanahoria.|lentejas/champiñones
+>Herví las papas peladas y cortadas, y hacé un puré con la manteca y la leche. {20}
+>Dorá la cebolla y sumá la carne con los condimentos hasta que no quede rosada. {14}
+>Mezclá con las aceitunas y el huevo duro picado.
+>Poné el relleno en una fuente, cubrilo con el puré y espolvoreá queso.
+>Horneá fuerte hasta que se dore. {20}
+@bife-ensalada|Bife con ensalada|S|15|1|1|s|steak salad|
+=carne:1 bife;lechuga/rúcula:unas hojas;tomate:1;aceite:1 cucharada;limón/vinagre;sal
+>Sacá la carne de la heladera un rato antes y secala con papel.
+>Calentá bien la sartén, aceitá el bife y ponelo. {4}
+>Dalo vuelta una sola vez. {3}
+>Dejalo descansar mientras armás la ensalada. {3}
+@carne-olla|Estofado de carne|S|100|2|4|o|beef stew potatoes carrots|v
+=carne:700 g;papa:3;zanahoria:2;cebolla:2;ajo:2 dientes;puré de tomate:1/2 caja;caldo:3 tazas;vino:1/2 taza?;orégano;aceite;sal
+>Cortá la carne en cubos y dorala bien de todos lados. {8}
+>Sumá la cebolla y el ajo. {6}
+>Agregá el vino, y después el tomate, el orégano y el caldo. Cociná tapado a fuego bajo. {55}
+>Sumá la papa y la zanahoria en trozos hasta que todo esté tierno. {25}
+@bondiola-cerveza|Cerdo a la mostaza y miel|S|35|1|2|s|honey mustard pork chops|
+=cerdo:2 costeletas;mostaza:1 cucharada;miel:1 cucharada;ajo:1 diente;batata/papa:2?;aceite:1 cucharada;sal
+>Si las acompañás con batatas, cortalas en cubos y hervilas. {15}
+>Salá la carne y dorala de un lado. {5}
+>Dala vuelta y cociná hasta que esté bien hecha. {5}
+>Sumá la mostaza, la miel, el ajo y 3 cucharadas de agua. Bañá la carne hasta que brille. {3}
+@merluza-horno|Merluza al horno con tomate|S|35|1|2|h|baked hake fish tomato|
+=pescado:4 filets;tomate:2;cebolla:1;limón:1;ajo:1 diente;perejil?;aceite:3 cucharadas;sal
+>Prendé el horno fuerte y aceitá una fuente.
+>Poné una base de cebolla y tomate en rodajas finas, con sal y aceite, y horneala. {12}
+>Apoyá los filets salados, con ajo, perejil y limón.
+>Horneá hasta que el pescado se separe fácil con el tenedor. {12}
+@croquetas-atun|Croquetas de papa y atún|S|45|2|3|os|tuna potato croquettes|v
+=papa:3;atún:1 lata;huevo:1;pan rallado:1 taza;perejil?;aceite:1/2 taza;sal
+~atún|Cambiá el atún por queso y choclo.|choclo
+>Herví las papas peladas y hacé un puré sin leche. {20}
+>Mezclalo tibio con el atún escurrido, el huevo, el perejil y sal.
+>Formá las croquetas y pasalas por pan rallado.
+>Doralas en aceite caliente, girándolas. {6}
+@papas-rellenas|Papas rellenas al microondas|S|15|1|1|m|stuffed baked potato|
+=papa:1 grande;queso cremoso/queso crema/mozzarella:50 g;choclo/champiñones:2 cucharadas?;cebolla de verdeo?;manteca:1 cucharadita?;sal
+>Lavá la papa y pinchala varias veces con un tenedor.
+>Cocinala en el microondas al máximo. {4}
+>Dala vuelta y seguí hasta que esté tierna. {3}
+>Abrila, aplastá un poco el interior y rellenala.
+>Un golpe más de microondas para fundir el queso. {1}
+@papas-horno|Papas rústicas al horno|S|45|1|2|h|roasted potato wedges|c
+=papa:4;aceite:3 cucharadas;pimentón:1 cucharadita;ajo:2 dientes?;orégano;sal
+>Cortá las papas en gajos con cáscara, enjuagalas y secalas muy bien.
+>Mezclalas con el aceite y los condimentos en una placa, sin encimarlas.
+>Horneá a horno fuerte. {20}
+>Dalas vuelta y seguí hasta que estén crocantes. {18}
+@pure-zapallo|Zapallo relleno con queso|S|50|1|2|h|stuffed roasted squash|
+=zapallo:1 chico;choclo:1 lata;queso cremoso/mozzarella:150 g;cebolla:1;crema:2 cucharadas?;aceite;sal;nuez moscada?
+>Cortá el zapallo al medio, sacale las semillas y aceitalo.
+>Horneá boca abajo hasta que esté blando. {30}
+>Dorá la cebolla. {6}
+>Mezclá parte de la pulpa con la cebolla, el choclo, la crema y la mitad del queso.
+>Rellená, cubrí con el resto del queso y gratiná. {10}
+@zapallitos-rellenos|Zapallitos rellenos|S|50|2|3|osh|stuffed zucchini|vc
+=zapallito:6;arroz:1/2 taza;cebolla:1;morrón:1/2?;queso cremoso/mozzarella:150 g;huevo:1;queso rallado:3 cucharadas;aceite;sal
+>Herví los zapallitos enteros. Cortalos al medio y ahuecalos con una cuchara. {8}
+>Herví el arroz. {15}
+>Dorá la cebolla y el morrón, y sumá la pulpa picada hasta que se seque. {10}
+>Mezclá con el arroz, el huevo y parte del queso.
+>Rellená, cubrí con más queso y horneá fuerte. {15}
+@berenjenas-parmesana|Berenjenas a la parmesana|S|60|2|3|sh|eggplant parmigiana|v
+=berenjena:3;puré de tomate:1 caja;mozzarella/queso cremoso:250 g;queso rallado:1/2 taza;ajo:1 diente;albahaca/orégano;aceite:4 cucharadas;sal
+>Cortá las berenjenas en láminas, salalas y dejalas escurrir. Secalas. {15}
+>Doralas en la sartén con poco aceite. {10}
+>Cociná el tomate con el ajo y sal. {10}
+>Armá capas de salsa, berenjena y quesos en una fuente.
+>Horneá a temperatura media hasta que burbujee. {25}
+@verduras-horno|Verduras asadas|S|45|1|3|h|roasted vegetables tray|v
+=zapallo/batata:300 g;zanahoria:2;cebolla:1;morrón:1?;papa:2?;zapallito/berenjena/brócoli:1?;aceite:3 cucharadas;orégano;sal
+>Cortá todo en trozos parejos. Las más duras, más chicas.
+>Mezclá en una placa con aceite, sal y orégano.
+>Horneá a horno fuerte. {20}
+>Revolvé y seguí hasta que se doren las puntas. {15}
+@sopa-zapallo|Sopa crema de zapallo|S|35|1|3|ol|pumpkin soup|vc
+=zapallo:700 g;cebolla:1;papa:1;caldo:3 tazas;crema/queso crema:2 cucharadas?;nuez moscada?;aceite:1 cucharada;sal
+>Dorá la cebolla. {5}
+>Sumá el zapallo y la papa en cubos, y cubrí con el caldo. {20}
+>Procesá con el mixer. En licuadora, esperá a que entibie y no la llenes.
+>Terminá con la crema y nuez moscada.
+@sopa-verduras|Sopa de verduras y fideos|S|40|1|3|o|vegetable noodle soup minestrone|v
+=zanahoria:2;papa:1;cebolla/puerro:1;zapallo:200 g?;zapallito:1?;apio:1 rama?;fideos/arroz:1/2 taza;caldo:1 litro y medio;queso rallado?;aceite;sal
+>Cortá todas las verduras en cubos chicos.
+>Dorá la cebolla y sumá el resto con el caldo. {22}
+>Agregá los fideos y cocinalos en la sopa. {8}
+>Serví con queso.
+@crema-brocoli|Sopa crema de brócoli|S|25|1|2|ol|cream of broccoli soup|
+=brócoli:1;papa:1;cebolla:1;caldo:3 tazas;queso crema/crema:2 cucharadas?;aceite:1 cucharada;sal
+>Dorá la cebolla. {5}
+>Sumá la papa en cubos chicos con el caldo. {10}
+>Agregá el brócoli en ramitos, para que quede verde. {6}
+>Procesá y terminá con el queso crema.
+@polenta-salsa|Polenta con salsa y queso|S|25|1|2|o|polenta tomato sauce cheese|c
+=polenta:1 taza;agua/leche:4 tazas;puré de tomate:1/2 caja;cebolla:1;mozzarella/queso cremoso:120 g;manteca:1 cucharada?;queso rallado?;aceite;sal
+>Dorá la cebolla, sumá el tomate y sal, y cociná a fuego bajo. {12}
+>Herví el agua con sal y echá la polenta en lluvia, batiendo.
+>Revolvé a fuego bajo hasta que espese, según el paquete. Ojo, salpica. {5}
+>Mezclá con la manteca.
+>Serví con el queso en el medio y la salsa arriba.
+@cuscus-verduras|Cuscús con verduras|S|15|1|2|s|couscous vegetables|v
+=cuscús:1 taza;agua/caldo:1 taza;zapallito:1;morrón:1/2;cebolla:1/2;pasas de uva:1 cucharada?;limón?;aceite:2 cucharadas;sal
+>Cortá las verduras en cubitos y saltealas. {7}
+>Volcá el agua hirviendo con sal sobre el cuscús y tapalo. {5}
+>Separá los granos con un tenedor y mezclá con las verduras, limón y aceite.
+@bowl-quinoa|Bowl de quinoa|S|25|1|2|o|quinoa salad bowl avocado|v
+=quinoa:1 taza;palta:1;tomate:1;garbanzos/porotos/choclo:1 lata;espinaca/rúcula/lechuga:un puñado?;limón:1;aceite:2 cucharadas;sal
+>Lavá la quinoa en un colador fino, frotándola, para sacarle lo amargo.
+>Cocinala en 2 tazas de agua con sal, a fuego bajo. {14}
+>Dejala tapada fuera del fuego. {5}
+>Armá el bowl con todo y condimentá con limón y aceite.
+@tostada-palta|Tostada con palta y huevo|S|10|1|1|s|avocado toast egg|m
+=pan/pan lactal:2 rodajas;palta:1;huevo:2;limón?;semillas?;sal;pimienta;aceite
+>Tostá el pan.
+>Pisá la palta con limón y sal.
+>Hacé los huevos a la plancha hasta que la clara esté firme. {3}
+>Armá las tostadas y terminá con semillas y pimienta.
+@ensalada-caprese|Ensalada caprese|S|10|1|2|-|caprese salad|
+=tomate:2;mozzarella:200 g;albahaca/rúcula/orégano;aceite:2 cucharadas;sal;pimienta
+>Cortá el tomate y la mozzarella en rodajas.
+>Intercalalos en un plato con la albahaca.
+>Condimentá con aceite, sal y pimienta justo antes de comer.
+@ensalada-rusa|Ensalada rusa|S|35|1|4|o|russian salad olivier|vc
+=papa:4;zanahoria:2;arvejas:1 lata;mayonesa:4 cucharadas;huevo:2?;sal
+>Cortá la papa y la zanahoria en cubitos y hervilas con sal, sin que se deshagan. {12}
+>Herví los huevos aparte. {10}
+>Colá y enfriá todo muy bien.
+>Mezclá con las arvejas y la mayonesa. Guardala siempre en la heladera.
+@ensalada-pollo|Ensalada César fácil|S|25|1|2|s|caesar salad chicken|v
+=lechuga:1 planta;pollo:1 suprema;pan:2 rodajas;queso rallado:4 cucharadas;mayonesa:2 cucharadas;limón:1/2;ajo:1/2 diente;aceite;sal
+~pollo|Reemplazá el pollo por garbanzos crocantes o huevo duro.|garbanzos/huevo
+>Cociná el pollo a la plancha, hasta que esté bien hecho en el centro. {12}
+>Dorá el pan en cubos con un poco de aceite. {4}
+>Mezclá la mayonesa con limón, ajo y la mitad del queso.
+>Armá la ensalada con la lechuga, el pollo en tiras, el pan y el aderezo.
+@bunuelos-acelga|Buñuelos de acelga|S|30|1|3|os|swiss chard fritters|c
+=acelga/espinaca:1 atado;huevo:2;harina leudante/harina:1 taza;leche/agua:1/4 taza;queso rallado:3 cucharadas;ajo:1 diente?;aceite:1 taza;sal
+>Cociná la acelga, escurrila muy bien y picala. {5}
+>Mezclala con los huevos, el queso, la harina, el ajo y sal, y aflojá con leche hasta que quede espesa.
+>Calentá el aceite y poné la mezcla de a cucharadas, sin amontonar.
+>Dorá girándolos y escurrilos en papel. {5}
+@papas-huevo|Revuelto gramajo|S|25|1|2|s|revuelto gramajo|c
+=papa:3;huevo:4;jamón:100 g;cebolla:1?;arvejas:3 cucharadas?;aceite:1/2 taza;sal
+~jamón|Cambiá el jamón por champiñones dorados.|champiñones
+>Cortá las papas en bastones muy finos, lavalas y secalas bien.
+>Freílas hasta que estén crocantes y escurrilas. {8}
+>Salteá la cebolla y el jamón en tiras. {4}
+>Sumá los huevos y revolvé apenas. {2}
+>Mezclá con las papas y las arvejas, y serví enseguida.
+@pan-relleno|Pan árabe relleno de falafel|S|40|2|3|ls|falafel pita|v
+=garbanzos:1 lata;cebolla:1/2;ajo:1 diente;perejil;comino:1 cucharadita;harina/harina de garbanzo:4 cucharadas;pan árabe:3;tomate:1;lechuga?;yogur/hummus:3 cucharadas?;aceite:1/2 taza;sal
+>Escurrí y secá muy bien los garbanzos.
+>Procesalos con la cebolla, el ajo, el perejil, el comino y sal, sin llegar a un puré.
+>Sumá la harina y enfriá la masa. {15}
+>Formá medallones y doralos de los dos lados. {8}
+>Rellená el pan con el falafel, las verduras y el yogur.
+@tofu-salteado|Tofu crocante con verduras|S|30|1|2|s|crispy tofu stir fry vegetables|v
+=tofu:250 g;maicena:3 cucharadas;zanahoria:1;brócoli/zapallito/morrón:1;salsa de soja:3 cucharadas;ajo:1 diente;miel/azúcar:1 cucharadita?;aceite:3 cucharadas;arroz:1 taza?
+>Apretá el tofu entre papeles para secarlo. {10}
+>Cortalo en cubos y pasalo por maicena.
+>Doralo en aceite hasta que esté crocante y retiralo. {8}
+>Salteá las verduras con el ajo. {6}
+>Sumá la soja, la miel y el tofu. {1}
+@fideos-arroz-wok|Fideos de arroz salteados|S|20|1|2|s|pad thai vegetable rice noodles|
+=fideos de arroz:200 g;zanahoria:1;morrón:1/2;cebolla de verdeo/cebolla:1;huevo:2;salsa de soja:3 cucharadas;limón?;nueces:un puñado?;aceite:2 cucharadas
+>Remojá los fideos en agua caliente según el paquete y colalos. {6}
+>Salteá las verduras en tiras a fuego fuerte. {5}
+>Hacelas a un lado y revolvé los huevos en el hueco. {2}
+>Sumá los fideos y la soja. Terminá con limón y nueces. {2}
+@souffle-calabaza|Budín de zapallo y queso|S|55|1|4|oh|squash casserole gratin|v
+=zapallo:1 kg;huevo:3;queso cremoso/mozzarella:150 g;queso rallado:3 cucharadas;maicena:2 cucharadas;nuez moscada?;manteca/aceite;sal
+>Herví el zapallo en cubos y escurrilo muy bien. {15}
+>Pisalo y mezclalo con los huevos, la maicena, los condimentos y el queso.
+>Pasalo a una fuente enmantecada y espolvoreá queso rallado.
+>Horneá a temperatura media hasta que esté firme. {35}
+@coliflor-gratinada|Coliflor gratinada|S|35|1|3|oh|cauliflower gratin|
+=coliflor/brócoli:1;leche:400 ml;harina/maicena:2 cucharadas;manteca:2 cucharadas;queso rallado:1/2 taza;nuez moscada?;sal
+>Herví la coliflor en ramitos y colala. {8}
+>Derretí la manteca, sumá la harina y después la leche de a poco, batiendo hasta que espese. {7}
+>Condimentá y mezclá con la mitad del queso.
+>Cubrí la coliflor con la salsa y el resto del queso, y gratiná. {15}
+@panchos|Panchos completos|S|10|1|2|o|hot dog|
+=salchicha:4;pan de hamburguesa/pan:4;mostaza?;ketchup?;mayonesa?;papa?
+~salchicha|Usá salchichas vegetales o medallones de soja cortados en tiras.|milanesa de soja
+>Calentá las salchichas en agua sin que hierva fuerte. {5}
+>Entibiá los panes.
+>Armalos con los aderezos que te gusten.
+@budin-banana|Budín de banana|D|65|1|8|h|banana bread|mc
+=banana:3 maduras;harina leudante:2 tazas;huevo:2;azúcar:3/4 taza;aceite:1/2 taza;vainilla:1 cucharadita;nueces/chocolate:un puñado?
+>Prendé el horno a temperatura media y enmantecá una budinera.
+>Pisá las bananas y mezclalas con los huevos, el azúcar, el aceite y la vainilla.
+>Sumá la harina sin batir de más, y las nueces.
+>Horneá hasta que un palillo salga seco. {50}
+>Esperá 10 minutos antes de desmoldar. {10}
+@panqueques|Panqueques con dulce de leche|D|30|1|4|sl|crepes dulce de leche|mc
+=harina:1 taza;leche:1 y 1/2 taza;huevo:2;manteca/aceite:1 cucharada;dulce de leche:a gusto;azúcar?
+>Licuá o batí la harina, la leche, los huevos y la manteca derretida hasta que no haya grumos.
+>Dejá descansar la mezcla. {10}
+>Poné un cucharón en la sartén apenas enmantecada y girala para cubrir la base. {1}
+>Despegá el borde, dalo vuelta y dejalo unos segundos. Repetí.
+>Rellená con dulce de leche y enrollá.
+@hotcakes-avena|Hotcakes de banana y avena|D|15|1|1|sl|banana oat pancakes|m
+=banana:1;huevo:1;avena:1/2 taza;canela?;miel?;aceite:1 cucharadita
+>Pisá la banana, o licuá todo junto.
+>Mezclá con el huevo, la avena y la canela.
+>Cociná cucharadas en la sartén a fuego bajo hasta que salgan burbujas. {3}
+>Dalos vuelta y terminalos. Serví con miel. {2}
+@brownies|Brownies|D|60|1|9|h|chocolate brownies|m
+=chocolate:200 g;manteca:120 g;azúcar:1 taza;huevo:3;harina:3/4 taza;nueces:1/2 taza?;sal:1 pizca
+>Prendé el horno a temperatura media y forrá una fuente chica con papel manteca.
+>Derretí el chocolate con la manteca, en microondas de a 30 segundos.
+>Mezclá con el azúcar y los huevos, de a uno. Sumá la harina, la sal y las nueces.
+>Horneá: el centro tiene que quedar húmedo. {22}
+>Dejá enfriar antes de cortar. {30}
+@mugcake|Torta en taza|D|5|1|1|m|chocolate mug cake|m
+=harina leudante:4 cucharadas;cacao:2 cucharadas;azúcar:3 cucharadas;leche:4 cucharadas;aceite:2 cucharadas;huevo:1;chocolate?
+>Mezclá todo en una taza grande hasta que no haya grumos. No la llenes más de la mitad.
+>Cocinala en el microondas al máximo. {1.5}
+>Esperá un minuto: sale muy caliente. {1}
+@galletitas-avena|Galletitas de avena|D|30|1|6|h|oatmeal cookies|mv
+=avena:2 tazas;banana:2;miel/azúcar:2 cucharadas;chocolate/pasas de uva:1/2 taza?;canela?;aceite:2 cucharadas
+>Prendé el horno a temperatura media.
+>Pisá las bananas y mezclá con el resto.
+>Dejá reposar para que la avena se humedezca. {5}
+>Formá galletitas aplastadas en una placa aceitada.
+>Horneá hasta que se doren los bordes. {18}
+@galletitas-chips|Galletitas con chips|D|35|1|8|h|chocolate chip cookies|m
+=harina:2 tazas;manteca:150 g;azúcar:1 taza;huevo:1;chocolate:150 g;polvo de hornear:1 cucharadita;vainilla:1 cucharadita
+>Batí la manteca blanda con el azúcar. Sumá el huevo y la vainilla.
+>Agregá la harina con el polvo de hornear y el chocolate picado.
+>Enfriá la masa en la heladera. {20}
+>Hacé bolitas y separalas en una placa.
+>Horneá a temperatura media. Salen blandas y se endurecen al enfriarse. {11}
+@torta-invertida|Torta de manzana invertida|D|70|2|8|h|apple upside down cake|mc
+=manzana:3;azúcar:1 y 1/2 taza;harina leudante:2 tazas;huevo:3;aceite:1/2 taza;leche:1/2 taza;canela?;vainilla
+>Hacé un caramelo con 1/2 taza de azúcar y volcalo en el molde. Cuidado, que quema mucho. {6}
+>Acomodá las manzanas en gajos sobre el caramelo.
+>Batí los huevos con el resto del azúcar, el aceite, la leche y la vainilla. Sumá la harina.
+>Volcá sobre las manzanas y horneá a temperatura media. {45}
+>Desmoldá tibia. {10}
+@manzanas-horno|Manzanas al horno|D|45|1|2|hm|baked apples cinnamon|
+=manzana:2;azúcar/miel:2 cucharadas;canela;manteca:1 cucharada?;nueces/pasas de uva:un puñado?
+>Sacales el centro a las manzanas sin perforar la base y marcales la cáscara alrededor.
+>Rellenalas con el azúcar, la canela, la manteca y las nueces.
+>Horneá en una fuente con un fondito de agua. En microondas son unos 6 minutos. {35}
+@arroz-leche|Arroz con leche|D|45|1|4|o|rice pudding cinnamon|c
+=arroz:1 taza;leche:1 litro y medio;azúcar:1/2 taza;canela;limón:la cáscara?;vainilla?
+>Calentá la leche con la cáscara de limón y la canela.
+>Sumá el arroz y cociná a fuego bajo, revolviendo seguido. {30}
+>Agregá el azúcar cuando el arroz esté tierno. {8}
+>Retirá la cáscara y enfriá en la heladera.
+@flan|Flan casero|D|75|2|6|h|flan caramel custard|c
+=huevo:5;leche:500 ml;azúcar:1 taza;vainilla:1 cucharadita;dulce de leche?
+>Hacé un caramelo con la mitad del azúcar y cubrí la base del molde. {6}
+>Entibiá la leche con el resto del azúcar.
+>Mezclá con los huevos y la vainilla, sin hacer espuma, y colalo sobre el caramelo.
+>Horneá a baño maría, a temperatura media-baja, sin que hierva el agua. {55}
+>Enfrialo varias horas en la heladera antes de desmoldar.
+@chocotorta|Chocotorta|D|25|1|8|-|chocotorta|c
+=galletitas:2 paquetes de chocolate;dulce de leche:400 g;queso crema:400 g;leche/café:1 taza;cacao?
+>Mezclá el dulce de leche con el queso crema hasta que quede liso.
+>Mojá apenas las galletitas en la leche o el café.
+>Armá capas de galletitas y crema en una fuente, terminando con crema.
+>Llevala a la heladera al menos 4 horas, mejor de un día para el otro.
+@licuado-banana|Licuado de banana|D|5|1|2|l|banana milkshake smoothie|m
+=banana:2;leche/leche vegetal/yogur:2 vasos;miel/azúcar?;canela?;agua:hielo?
+>Poné todo en la licuadora.
+>Licuá hasta que quede espumoso. {1}
+>Tomalo enseguida, antes de que se oscurezca.
+@yogur-frutas|Copa de yogur, fruta y granola|D|5|1|1|-|yogurt parfait granola fruit|m
+=yogur:1 pote;banana/frutilla/arándanos/manzana/durazno/kiwi:1;granola/avena/nueces:3 cucharadas;miel?
+>Cortá la fruta.
+>Armá capas de yogur, fruta y granola en un vaso.
+>Terminá con un hilo de miel.
+@avena-nocturna|Avena de la noche anterior|D|5|1|1|-|overnight oats|mv
+=avena:1/2 taza;leche/leche vegetal/yogur:1/2 taza;banana/manzana/frutilla/arándanos:1;semillas:1 cucharada?;miel?;canela?
+>Mezclá la avena con la leche, las semillas y la canela en un frasco.
+>Tapalo y dejalo toda la noche en la heladera.
+>A la mañana sumá la fruta y la miel.
+@torrijas|Tostadas francesas|D|15|1|2|s|french toast|m
+=pan/pan lactal:4 rodajas;huevo:2;leche:1/2 taza;azúcar:1 cucharada;canela;manteca:1 cucharada;miel/dulce de leche/mermelada?
+>Batí los huevos con la leche, el azúcar y la canela.
+>Remojá el pan de los dos lados.
+>Dorá en la manteca a fuego medio. {3}
+>Dalas vuelta y terminalas. {3}
+@scones|Scones dulces|D|30|1|4|h|scones|m
+=harina leudante:2 tazas;manteca:80 g;azúcar:3 cucharadas;leche/yogur:1/2 taza;huevo:1?;mermelada?
+>Prendé el horno fuerte.
+>Deshacé la manteca fría en la harina y el azúcar con la punta de los dedos.
+>Sumá la leche de a poco y uní sin amasar.
+>Estirá de 3 cm de alto, cortá círculos y pintá con huevo.
+>Horneá hasta que estén dorados. {15}
+@pastafrola|Pastafrola|D|60|2|8|h|pasta frola quince tart|mc
+=harina leudante:300 g;manteca:150 g;azúcar:1/2 taza;huevo:2;mermelada:400 g;vainilla?;limón?
+>Mezclá la manteca blanda con el azúcar, los huevos y la vainilla. Sumá la harina y formá un bollo.
+>Enfriá la masa. {20}
+>Cubrí una tartera con dos tercios de la masa y rellená con el dulce pisado con un poquito de agua caliente.
+>Hacé tiras con el resto y armá el enrejado.
+>Horneá a temperatura media hasta que esté dorada. {30}
+@mousse-chocolate|Mousse de chocolate y palta|D|30|1|2|l|chocolate avocado mousse|
+=palta:1 madura;cacao:3 cucharadas;miel/azúcar:3 cucharadas;leche/leche vegetal:2 cucharadas;vainilla?
+>Licuá todo hasta que quede bien liso. {2}
+>Probá y ajustá el dulce.
+>Enfriá en la heladera antes de servir. {20}
+@bizcochuelo|Bizcochuelo de naranja|D|55|1|8|hl|orange cake|m
+=naranja:1 grande;huevo:3;aceite:1/2 taza;azúcar:1 taza;harina leudante:2 tazas
+>Prendé el horno a temperatura media y enmantecá un molde.
+>Licuá la naranja en trozos, con cáscara y sin semillas, con los huevos, el aceite y el azúcar. {2}
+>Volcalo sobre la harina y mezclá con movimientos suaves.
+>Horneá hasta que un palillo salga seco. {40}
+@crumble-manzana|Crumble de manzana|D|50|1|4|h|apple crumble|c
+=manzana:4;harina/avena:1 taza;azúcar:1/2 taza;manteca:100 g;canela:1 cucharadita;limón?
+>Cortá las manzanas en cubos y mezclalas con canela, limón y 2 cucharadas de azúcar en una fuente.
+>Hacé un arenado con la harina, el resto del azúcar y la manteca fría.
+>Cubrí las manzanas sin apretar.
+>Horneá a temperatura media hasta que esté dorado. {35}
+@helado-banana|Helado de banana|D|10|1|2|l|banana nice cream|
+=banana:3, congeladas en rodajas;cacao/manteca de maní/frutilla:2 cucharadas?;leche/leche vegetal:un chorrito?
+>Congelá las bananas en rodajas desde el día anterior.
+>Procesalas de a pulsos hasta que quede cremoso, ayudándote con leche si hace falta. {3}
+>Sumá el cacao o las frutillas y comelo enseguida.
+@trufas-avena|Bolitas de avena y cacao|D|45|1|4|-|energy balls oat cocoa|mv
+=avena:1 taza;manteca de maní/dulce de leche:1/2 taza;cacao:2 cucharadas;miel:2 cucharadas?;coco rallado?
+>Mezclá todo hasta que se pueda amasar.
+>Formá bolitas y pasalas por coco.
+>Dejalas en la heladera hasta que estén firmes. {30}
+@peras-vino|Compota de manzana y canela|D|25|1|3|o|apple compote|
+=manzana/pera:4;azúcar/miel:3 cucharadas;canela;limón:un chorrito?;pasas de uva?
+>Pelá la fruta y cortala en cubos.
+>Cocinala con el azúcar, la canela y media taza de agua, a fuego bajo. {18}
+>Dejala entibiar. Va muy bien con yogur.
