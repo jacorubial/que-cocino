@@ -1,6 +1,6 @@
 # ¿Qué cocino?
 
-App para cargar lo que hay en la heladera (con foto o escribiendo) y saber qué se puede cocinar. La comparten dos personas, una vegetariana.
+App para cargar lo que hay en la heladera (con foto o escribiendo) y saber qué se puede cocinar. Se usa solo o con una heladera compartida entre quienes viven juntos. Se instala en el celular y abre sin internet.
 
 ## Conectarla (una sola vez)
 
@@ -11,11 +11,13 @@ En https://supabase.com/dashboard, proyecto `gulaagxuttempjupbfli`, el mismo de 
    - Mirar la URL: tiene que terminar en `/functions/v1/cocina`. Si Supabase le puso otro final, cambiarlo en `SERVIDOR`, en `js/config.js`.
    - En los ajustes de la función, apagar *Verify JWT*. La función controla el código de la cocina por su cuenta.
 3. **Clave de la IA.** Usa el secreto `GEMINI_API_KEY` que ya está cargado para Mi Planta. No hay que hacer nada. Las dos apps comparten el cupo gratis.
-4. **Crear la cocina.** Abrir la app, poner los nombres y tocar *Crear nuestra cocina*. Hay lugar para una sola: conviene hacerlo apenas se termina el paso 1. El código que aparece es para la otra persona.
+4. **Probar.** En la app, *Menú* → *Probar la conexión*.
 
-En *Ajustes* → *Probar la conexión* se ve si quedó bien.
+## Heladera compartida
 
-Si se pierde el código: en *SQL Editor*, `delete from public.cocinas;` borra la cocina **con todo lo cargado** y permite crear otra.
+*Menú* → *Heladera compartida* genera un link. Quien lo abre pone su nombre, marca si es vegetariana/o, instala la app y queda en la misma heladera. Quien tenga el link puede ver y cambiar todo, así que se manda solo a la casa.
+
+Entran hasta 20 heladeras en la base y cada una puede hacer 80 consultas a la IA por día. Los dos números están en `base.sql`.
 
 ## Cómo está hecha
 

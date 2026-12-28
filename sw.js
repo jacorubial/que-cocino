@@ -1,7 +1,7 @@
 // Primero internet; si no hay, lo último guardado. Así la heladera y las recetas abren sin conexión.
-const CAJA = 'que-cocino-1';
+const CAJA = 'que-cocino-2';
 const ARCHIVOS = ['./', 'estilo.css', 'manifest.webmanifest', 'fuentes/caprasimo.woff2', 'fuentes/karla.woff2', 'img/icono-192.png',
-  ...['app', 'cocinar', 'config', 'datos', 'dibujos', 'ingredientes', 'intro', 'logica', 'recetas', 'reloj', 'util'].map((a) => `js/${a}.js`)];
+  ...['app', 'cocinar', 'config', 'datos', 'dibujos', 'ingredientes', 'instalar', 'intro', 'logica', 'recetas', 'reloj', 'util'].map((a) => `js/${a}.js`)];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CAJA).then((c) => c.addAll(ARCHIVOS))); });
 // El dominio lo comparten otras apps: solo se borran las cajas de esta.
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()

@@ -4,12 +4,15 @@ import * as L from './logica.js';
 import * as D from './datos.js';
 import { dibujo, plato, ICONOS } from './dibujos.js';
 import { el, boton, ficha, ventana, aviso, mayus, juntar, plural } from './util.js';
+import * as I from './instalar.js';
 import { cocinar, barraRelojes } from './cocinar.js';
 
 const app = document.getElementById('app'), barra = document.getElementById('barra');
 
 /* ---------- lo que hay ---------- */
 const tengo = () => new Map(D.entradas('h:'));
+const yo = () => D.recuerdo('yo', '');
+const compartida = () => !!D.estado.codigo && !!D.datos['a:compartida'];
 const personas = () => D.entradas('p:').map(([id, p]) => ({ id, ...p }));
 const ajustes = () => ({ basicos: [...CATALOGO.values()].filter((i) => i.marcas.includes('b')).map((i) => i.nombre), sin: [], ...D.datos['a:ajustes'] });
 const deWeb = () => D.entradas('w:').map(([, r]) => r);
@@ -53,7 +56,7 @@ let rutaActual = '';
 function mostrar(clase, ...hijos) { app.className = clase; app.replaceChildren(...hijos.flat(9).filter(Boolean)); }
 function encabezado(titulo, bajada, ...acciones) {
   return el('header', { className: 'encabezado' }, el('div', {}, el('h1', {}, titulo), bajada && el('p', {}, bajada)), acciones,
-    el('a', { href: '#/ajustes', className: 'redondo', 'aria-label': 'Ajustes', svg: ICONOS.ajustes }));
+    el('a', { href: '#/ajustes', className: 'redondo', 'aria-label': 'Menú', svg: ICONOS.menu }));
 }
 function navegar() {
   const ruta = location.hash || '#/', cambia = ruta !== rutaActual;
@@ -62,7 +65,7 @@ function navegar() {
   for (const a of barra.children) a.getAttribute('href') === (donde === 'receta' ? sesion.desde : ruta) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   if (donde !== 'receta' && donde !== 'ajustes') sesion.desde = ruta;
   const y = scrollY;
-  const bienvenida = !personas().length;
+  const bienvenida = !D.datos['p:' + yo()];
   document.body.classList.toggle('sin-barra', bienvenida);
   if (bienvenida) return pantallaBienvenida();
   ({ cocinar: pantallaCocinar, ideas: pantallaIdeas, compras: pantallaCompras, semana: pantallaSemana, ajustes: pantallaAjustes, receta: () => pantallaReceta(id) }[donde] ?? pantallaHeladera)();
@@ -78,37 +81,76 @@ D.alCambiar((remoto) => {
 });
 app.addEventListener('focusout', () => setTimeout(() => { if (atrasado) { atrasado = false; navegar(); } }, 300));
 
-/* ---------- bienvenida ---------- */
+/* ---------- bienvenida y heladera compartida ---------- */
+const otros = () => personas().filter((p) => p.id !== yo());
+let invitado = null; // { gente, entrar } cuando llega con un link
+const conCarga = async (e, f) => { const b = e.currentTarget; b.disabled = true; try { await f(); } catch (x) { console.error(x); aviso(x.message); } if (b.isConnected) b.disabled = false; };
+const interruptor = (texto, activo, onchange, bajada) => el('label', { className: 'interruptor' }, el('span', {}, texto, bajada && el('small', {}, bajada)), el('input', { type: 'checkbox', role: 'switch', checked: activo, onchange }));
 function pantallaBienvenida() {
-  const gente = [{ nombre: '', veg: false }, { nombre: '', veg: true }];
-  const campos = gente.map((p, i) => el('div', { className: 'persona' },
-    el('label', {}, i ? 'La otra persona' : 'Vos', el('input', { maxLength: 20, placeholder: 'Nombre', autocomplete: 'off', oninput: (e) => (p.nombre = e.target.value) })),
-    el('label', { className: 'tilde' }, el('input', { type: 'checkbox', checked: p.veg, onchange: (e) => (p.veg = e.target.checked) }), 'Es vegetariana')));
-  const guardar = () => {
-    const con = gente.filter((p) => p.nombre.trim());
-    if (!con.length) { aviso('Poné al menos un nombre'); return false; }
-    D.guardar(Object.fromEntries(con.map((p, i) => ['p:' + (Date.now() + i).toString(36), { nombre: p.nombre.trim(), veg: p.veg, evita: [] }])));
-    return true;
+  const p = { nombre: '', veg: false, evita: [] };
+  // Quien ya estaba (cambió de celular o reinstaló) se elige de la lista.
+  const conocidos = invitado?.gente ?? personas();
+  const entrar = (id, datos) => {
+    D.recordar('yo', id); const inv = invitado; invitado = null;
+    if (inv) inv.entrar();
+    D.guardar({ ...(datos && { ['p:' + id]: datos }), ...(inv && { 'a:compartida': true }) });
+    ir('#/');
+    if (inv) aviso('Ya estás en la heladera compartida');
   };
-  const conCarga = async (b, f) => { b.disabled = true; try { await f(); } catch (e) { aviso(e.message); } b.disabled = false; };
-  const codigo = el('input', { placeholder: 'tomate-olla-canela-123456', autocapitalize: 'none', autocomplete: 'off', value: decodeURIComponent(location.hash.match(/^#cocina=(.+)/)?.[1] ?? ''), 'aria-label': 'Código de la cocina' });
+  const listo = () => { if (!p.nombre.trim()) return aviso('Poné tu nombre'); entrar(Date.now().toString(36), { ...p, nombre: p.nombre.trim() }); };
+  const duenos = conocidos.map((x) => x.nombre);
+  const codigo = el('input', { placeholder: 'tomate-olla-canela-123456', autocapitalize: 'none', autocomplete: 'off', 'aria-label': 'Código de la heladera' });
   mostrar('bienvenida',
-    el('div', { className: 'saludo' }, el('div', { className: 'verduras', svg: ['tomate', 'huevo', 'zanahoria', 'queso cremoso', 'palta', 'fideos'].map((n) => dibujo(n)).join('') }), el('h1', {}, '¿Qué cocino?'), el('p', {}, 'Contame qué tenés en la heladera y te digo qué podés cocinar.')),
-    el('section', { className: 'tarjeta' }, el('h2', {}, '¿Quiénes comen en casa?'), campos,
-      el('button', { type: 'button', className: 'principal', onclick: (e) => conCarga(e.target, async () => { if (!gente.some((p) => p.nombre.trim())) return aviso('Poné al menos un nombre'); await D.crearCocina(); guardar(); invitar(); }) }, 'Crear nuestra cocina'),
-      boton('Usar solo en este celular', guardar, 'simple')),
-    el('section', { className: 'tarjeta' }, el('h2', {}, 'Ya tengo un código'), codigo,
-      el('button', { type: 'button', className: 'segundo', onclick: (e) => conCarga(e.target, async () => { await D.entrarCocina(codigo.value); location.hash = '#/'; if (!personas().length) aviso('Entraste. Ahora poné los nombres.'); }) }, 'Entrar')));
+    el('div', { className: 'saludo' }, el('div', { className: 'verduras', svg: ['tomate', 'huevo', 'zanahoria', 'queso cremoso', 'palta', 'fideos'].map((n) => dibujo(n)).join('') }), el('h1', {}, '¿Qué cocino?'),
+      el('p', {}, invitado ? `Te invitaron a la heladera de ${juntar(duenos) || 'tu casa'}.` : 'Contame qué tenés en la heladera y te digo qué podés cocinar.')),
+    el('section', { className: 'tarjeta' }, el('h2', {}, invitado ? 'Entrá a la heladera' : 'Empecemos'),
+      el('label', {}, '¿Cómo te llamás?', el('input', { maxLength: 20, placeholder: 'Tu nombre', autocomplete: 'given-name', oninput: (e) => (p.nombre = e.target.value) })),
+      interruptor('Soy vegetariana/o', false, (e) => (p.veg = e.target.checked)),
+      boton(invitado ? 'Entrar' : 'Empezar', listo, 'principal'),
+      conocidos.length > 0 && el('div', { className: 'grupo' }, el('span', {}, '¿Ya estabas?'), conocidos.map((x) => ficha(`Soy ${x.nombre}`, false, () => entrar(x.id)))),
+      !invitado && el('p', { className: 'nota' }, 'Funciona sin internet. Las fotos con IA, Ollita y la búsqueda de recetas sí lo necesitan.')),
+    !invitado && el('details', { className: 'tarjeta' }, el('summary', {}, 'Me invitaron a una heladera'), el('p', { className: 'nota' }, 'Abrí el link que te mandaron o escribí el código.'), codigo,
+      el('button', { type: 'button', className: 'segundo', onclick: (e) => conCarga(e, async () => { invitado = await D.mirarCocina(codigo.value); navegar(); scrollTo(0, 0); }) }, 'Buscar la heladera')));
 }
 const enlace = () => location.origin + location.pathname + '#cocina=' + D.estado.codigo;
-function invitar() {
-  ventana('La cocina está lista', [
-    el('p', {}, 'Pasale este código a la otra persona. Los dos van a ver la misma heladera.'), el('p', { className: 'codigo' }, D.estado.codigo),
-    boton('Compartir', async () => {
-      const t = `Entrá a nuestra cocina: ${enlace()}\nCódigo: ${D.estado.codigo}`;
-      try { navigator.share ? await navigator.share({ text: t }) : (await navigator.clipboard.writeText(t), aviso('Copiado')); } catch { /* canceló */ }
-    }, 'principal'),
-    el('p', { className: 'nota' }, 'El código es la llave de la cocina: compartilo solo entre ustedes. Lo podés volver a ver en Ajustes.')]);
+async function mandarLink() {
+  const text = `Sumate a mi heladera en ¿Qué cocino? Abrí el link, poné tu nombre e instalá la app:\n${enlace()}`;
+  try { navigator.share ? await navigator.share({ text }) : (await navigator.clipboard.writeText(text), aviso('Link copiado')); } catch { /* canceló */ }
+}
+async function compartir(e) {
+  const b = e.target, si = b.checked;
+  b.disabled = true;
+  try {
+    if (si) {
+      if (!D.estado.codigo) await D.crearCocina();
+      D.guardar({ 'a:compartida': true });
+      ventana('Heladera compartida', [el('p', {}, 'Mandale este link a quien vive con vos. Lo abre, pone su nombre, instala la app y queda en la misma heladera.'), el('p', { className: 'codigo chico' }, enlace()), boton('Mandar el link', mandarLink, 'principal'), el('p', { className: 'nota' }, 'Quien tenga el link puede ver y cambiar la heladera: mandalo solo a tu casa.')]);
+    } else if (!otros().filter((p) => !p.sinCelular).length) D.guardar({ 'a:compartida': null });
+    else if (confirm('¿Salir de la heladera compartida? Te quedás con una copia para vos. Los demás la siguen usando.')) await D.salirCocina(yo());
+  } catch (x) { aviso(x.message); }
+  navegar();
+}
+async function aceptarInvitacion(codigo) {
+  try {
+    if (D.codigoProlijo(codigo) === D.estado.codigo) return;
+    const inv = await D.mirarCocina(codigo);
+    if (!D.datos['p:' + yo()]) { invitado = inv; return navegar(); }
+    const mio = D.datos['p:' + yo()], de = juntar(inv.gente.map((p) => p.nombre)) || 'tu casa';
+    const d = ventana('Te invitaron', [el('p', {}, `¿Entrar a la heladera de ${de}? Lo que ya cargaste se suma a la de ellos.`),
+      boton('Entrar', () => {
+        d.close();
+        // De la casa anterior viene solo esta persona, no sus convivientes.
+        for (const p of otros()) delete D.datos['p:' + p.id];
+        inv.entrar(); D.guardar({ ['p:' + yo()]: mio, 'a:compartida': true }); ir('#/'); aviso('Ya estás en la heladera compartida');
+      }, 'principal'), boton('Ahora no', () => d.close(), 'simple')]);
+  } catch (e) { aviso(e.message); }
+}
+function instalar() {
+  if (I.puedePreguntar()) return I.preguntar().then((si) => { if (si) navegar(); });
+  // En iPhone el ícono guarda la dirección que está abierta: así la app instalada ya sabe cuál es la heladera.
+  if (I.iphone && D.estado.codigo) history.replaceState(null, '', '#cocina=' + D.estado.codigo);
+  ventana('Instalar la app', [el('ol', { className: 'como' }, (I.iphone ? ['Abrí esta página en Safari.', 'Tocá Compartir (el cuadrado con la flecha para arriba).', 'Elegí Agregar a inicio y después Agregar.'] : ['Abrí esta página en Chrome.', 'Tocá el menú ⋮ de arriba a la derecha.', 'Elegí Instalar app o Agregar a pantalla principal.']).map((t) => el('li', {}, t))),
+    el('p', { className: 'nota' }, 'Queda con su ícono, a pantalla completa y abre sin internet.')], { alCerrar: () => { if (/^#cocina=/.test(location.hash)) history.replaceState(null, '', '#/'); } });
 }
 
 /* ---------- heladera ---------- */
@@ -123,8 +165,10 @@ function pantallaHeladera() {
   const ya = items.length ? mirarTodas(todas()).filter((x) => x.grupo === 'ya').length : 0;
   mostrar('heladera',
     encabezado('La heladera', items.length ? plural(items.length, 'cosa en casa', 'cosas en casa') : 'Empecemos por cargar lo que tenés'),
+    el('a', { href: '#/ajustes', className: 'dequien', svg: compartida() ? ICONOS.gente : ICONOS.heladera }, compartida() ? otros().length ? `Compartida con ${juntar(otros().map((p) => p.nombre))}` : 'Compartida: falta que entre alguien' : 'Solo tuya · Compartir'),
+    !I.instalada() && !D.recuerdo('sininstalar', false) && el('div', { className: 'instalar' }, el('p', {}, 'Instalala y abrila como cualquier app.'), boton('Instalar', instalar, 'principal'), el('button', { type: 'button', className: 'cerrar', 'aria-label': 'Ahora no', onclick: () => { D.recordar('sininstalar', true); navegar(); } }, '×')),
     el('div', { className: 'cargar' }, boton('Sacar foto', elegirFoto, 'principal', ICONOS.camara), boton('Escribir', escribir, 'segundo', ICONOS.lapiz)),
-    D.estado.error && el('p', { className: 'alerta' }, D.estado.error, ' Lo que cargues queda en este celular hasta que se pueda compartir.'),
+    D.estado.error && el('p', { className: 'alerta' }, D.estado.error, ' Lo que cargues queda en este celular y se comparte después.'),
     pronto.length > 0 && el('section', { className: 'pronto' }, el('h2', {}, 'Usalo pronto'), el('p', {}, juntar(pronto.slice(0, 4).map(([, i]) => i.n)) + '.'), boton('Ver recetas con esto', () => ir('#/cocinar'), 'simple')),
     items.length > 0 && el('a', { href: '#/cocinar', className: 'invita' }, el('strong', {}, ya ? plural(ya, 'receta lista para hacer', 'recetas listas para hacer') : 'Ver qué puedo cocinar'), el('span', {}, 'con lo que hay en casa')),
     el('div', { className: 'mueble' }, el('i', { className: 'manija' }), estante('F'), estante('H'), estante('V')),
@@ -171,7 +215,6 @@ async function achicar(archivo) {
   } finally { URL.revokeObjectURL(url); }
 }
 function elegirFoto() {
-  if (!D.estado.codigo) return aviso('Para usar la cámara con IA, creá la cocina compartida', ['Ajustes', () => ir('#/ajustes')]);
   const abrir = (camara) => { const i = el('input', { type: 'file', accept: 'image/*', multiple: !camara, ...(camara && { capture: 'environment' }), onchange: () => { if (i.files.length) { d.close(); leerFotos([...i.files].slice(0, 4)); } } }); i.click(); };
   const d = ventana('Foto de lo que tenés', [
     el('p', {}, 'Sirve la heladera abierta, la compra sobre la mesa o el ticket del súper. Que se vea todo y con luz.'),
@@ -239,7 +282,7 @@ function quienesComen() {
   return el('div', { className: 'comen' }, el('span', {}, 'Comen'), p.map((x) => ficha(x.nombre, s.includes(x.id), () => {
     const n = s.includes(x.id) ? s.filter((i) => i !== x.id) : [...s, x.id];
     if (!n.length) return aviso('Alguien tiene que comer');
-    sesion.comen = n; D.recordar('comen', n); navegar();
+    sesion.comen = n.length === p.length ? null : n; D.recordar('comen', sesion.comen); navegar();
   }, x.veg ? ICONOS.hoja : null)));
 }
 const filtros = () => ({ ...sesion.filtros, sin: [...new Set([...(ajustes().sin ?? []), ...(sesion.filtros.sin ?? [])])] });
@@ -446,26 +489,28 @@ function elegirReceta(k, t) {
   pintar();
 }
 
-/* ---------- ajustes ---------- */
+/* ---------- menú ---------- */
 function pantallaAjustes() {
   const a = ajustes(), guardarA = (c) => D.guardar({ 'a:ajustes': { ...D.datos['a:ajustes'], ...c } });
-  const conCarga = async (e, f) => { const b = e.currentTarget; b.disabled = true; try { await f(); } catch (x) { aviso(x.message); } if (b.isConnected) b.disabled = false; };
-  const persona = (p) => { const { id, ...v } = p, g = (c) => D.guardar({ ['p:' + id]: { ...v, ...c } });
-    return el('div', { className: 'persona' }, el('input', { value: p.nombre, maxLength: 20, 'aria-label': 'Nombre', onchange: (e) => e.target.value.trim() && g({ nombre: e.target.value.trim() }) }),
-      el('div', { className: 'grupo' }, ficha('Vegetariana', p.veg, () => g({ veg: !p.veg }), ICONOS.hoja), Object.entries(EVITABLES).map(([k, t]) => ficha(t, p.evita?.includes(k), () => g({ evita: p.evita?.includes(k) ? p.evita.filter((x) => x !== k) : [...(p.evita ?? []), k] })))),
-      personas().length > 1 && boton('Quitar', () => { if (confirm(`¿Quitar a ${p.nombre}?`)) D.guardar({ ['p:' + id]: null }); }, 'simple')); };
-  const codigo = el('input', { placeholder: 'Código de la cocina', autocapitalize: 'none', autocomplete: 'off', 'aria-label': 'Código de la cocina' });
+  const perfil = (id) => { const p = D.datos['p:' + id], g = (c) => D.guardar({ ['p:' + id]: { ...D.datos['p:' + id], ...c } });
+    return [el('label', {}, 'Nombre', el('input', { value: p.nombre, maxLength: 20, onchange: (e) => e.target.value.trim() && g({ nombre: e.target.value.trim() }) })),
+      interruptor('Vegetariana/o', p.veg, (e) => g({ veg: e.target.checked }), 'Las recetas se adaptan cuando come'),
+      el('div', { className: 'grupo' }, Object.entries(EVITABLES).map(([k, t]) => ficha(t, p.evita?.includes(k), () => g({ evita: p.evita?.includes(k) ? p.evita.filter((x) => x !== k) : [...(p.evita ?? []), k] }))))]; };
+  const comeAsi = (p) => [p.veg && 'vegetariana/o', ...(p.evita ?? []).map((e) => EVITABLES[e].toLowerCase())].filter(Boolean).join(', ') || 'come de todo';
   const nuevo = el('input', { placeholder: 'Agregar otro', 'aria-label': 'Agregar a lo que siempre hay' });
-  mostrar('ajustes', el('header', { className: 'encabezado' }, el('button', { type: 'button', className: 'redondo', 'aria-label': 'Volver', svg: ICONOS.volver, onclick: () => ir(sesion.desde ?? '#/') }), el('div', {}, el('h1', {}, 'Ajustes'))),
-    el('section', { className: 'tarjeta' }, el('h2', {}, 'Quiénes comen'), personas().map(persona), boton('Sumar a alguien', () => D.guardar({ ['p:' + Date.now().toString(36)]: { nombre: 'Invitado', veg: false, evita: [] } }), 'segundo')),
+  mostrar('ajustes', el('header', { className: 'encabezado' }, el('button', { type: 'button', className: 'redondo', 'aria-label': 'Volver', svg: ICONOS.volver, onclick: () => ir(sesion.desde ?? '#/') }), el('div', {}, el('h1', {}, 'Menú'))),
+    el('section', { className: 'tarjeta' }, el('h2', {}, 'Yo'), perfil(yo())),
+    el('section', { className: 'tarjeta' }, interruptor(el('h2', {}, 'Heladera compartida'), compartida(), compartir, compartida() ? 'Los cambios se ven en todos los celulares' : 'Para quienes viven con vos'),
+      compartida() && [D.estado.error && el('p', { className: 'alerta' }, D.estado.error), boton('Mandar el link', mandarLink, 'principal'), el('p', { className: 'nota' }, 'Código, por si el link no abre: ', el('b', { className: 'llave' }, D.estado.codigo))],
+      otros().length > 0 && el('ul', { className: 'gente' }, otros().map((p) => el('li', {}, el('span', {}, el('b', {}, p.nombre), el('small', {}, comeAsi(p))), p.sinCelular && boton('Editar', () => ventana(p.nombre, perfil(p.id)), 'simple'), boton('Quitar', () => { if (confirm(`¿Quitar a ${p.nombre} de la lista?`)) D.guardar({ ['p:' + p.id]: null }); }, 'simple')))),
+      boton('Sumar a alguien sin celular', () => D.guardar({ ['p:' + Date.now().toString(36)]: { nombre: 'Invitado', veg: false, evita: [], sinCelular: true } }), 'simple')),
+    !I.instalada() && el('section', { className: 'tarjeta' }, el('h2', {}, 'Instalar la app'), el('p', { className: 'nota' }, 'Con su ícono, a pantalla completa y sin internet.'), boton('Instalar', instalar, 'segundo')),
     el('section', { className: 'tarjeta' }, el('h2', {}, 'Qué hay para cocinar'), el('div', { className: 'grupo' }, ['horno', 'microondas', 'licuadora'].map((e) => ficha(mayus(e), !a.sin.includes(e), () => guardarA({ sin: a.sin.includes(e) ? a.sin.filter((x) => x !== e) : [...a.sin, e] }))))),
     el('section', { className: 'tarjeta' }, el('h2', {}, 'Siempre hay en casa'), el('p', { className: 'nota' }, 'No hace falta cargarlos. Tocá uno para sacarlo.'),
       el('div', { className: 'grupo' }, a.basicos.map((n) => ficha(mayus(n), true, () => guardarA({ basicos: a.basicos.filter((x) => x !== n) })))),
       el('form', { className: 'agregar', onsubmit: (e) => { e.preventDefault(); const n = nuevo.value.trim() && clave(nuevo.value); if (n && !a.basicos.includes(n)) guardarA({ basicos: [...a.basicos, n] }); } }, nuevo, el('button', { className: 'segundo' }, 'Agregar'))),
-    el('section', { className: 'tarjeta' }, el('h2', {}, 'Cocina compartida'), D.estado.codigo ? [el('p', { className: 'codigo' }, D.estado.codigo), D.estado.error ? el('p', { className: 'alerta' }, D.estado.error) : el('p', { className: 'nota' }, 'Conectada. Los cambios se ven en los dos celulares.'),
-      boton('Invitar', invitar, 'segundo'), el('button', { type: 'button', className: 'simple', onclick: (e) => conCarga(e, async () => { await D.pedir('probar'); aviso('La IA y la búsqueda están conectadas'); }) }, 'Probar la conexión'),
-      boton('Salir en este celular', () => { if (confirm('¿Salir de la cocina compartida? Lo cargado queda en este celular.')) D.salirCocina(); }, 'simple')]
-      : [el('p', {}, 'Para compartir la heladera, sacar fotos con IA, preguntar y buscar en internet.'), el('button', { type: 'button', className: 'principal', onclick: (e) => conCarga(e, async () => { await D.crearCocina(); invitar(); }) }, 'Crear nuestra cocina'), codigo, el('button', { type: 'button', className: 'segundo', onclick: (e) => conCarga(e, () => D.entrarCocina(codigo.value)) }, 'Entrar con un código')]),
+    el('section', { className: 'tarjeta' }, el('h2', {}, 'IA y búsqueda'), el('p', { className: 'nota' }, D.estado.codigo ? 'Usan internet. Tu heladera tiene una copia en la nube.' : 'Usan internet. La primera vez se guarda una copia privada de tu heladera en la nube.'),
+      el('button', { type: 'button', className: 'simple', onclick: (e) => conCarga(e, async () => { await D.pedir('probar'); aviso('La IA y la búsqueda están conectadas'); }) }, 'Probar la conexión')),
     el('section', { className: 'tarjeta' }, el('h2', {}, 'Créditos'), el('p', { className: 'nota' }, 'Las recetas de internet son de Paulina Cocina y El Gourmet, con enlace a cada original.'),
       el('button', { type: 'button', className: 'simple', onclick: async () => { const c = await fetch('img/creditos.json').then((r) => r.json()).catch(() => ({})); ventana('Fotos', el('ul', { className: 'creditos' }, Object.entries(c).map(([id, f]) => el('li', {}, (receta(id)?.nombre ?? id) + ': ', el('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.autor || 'autor sin datos'), `, ${f.lic}`)))); } }, 'Ver autores de las fotos')));
 }
@@ -474,9 +519,15 @@ function pantallaAjustes() {
 barra.append(...PESTANAS.map(([h, t, i]) => el('a', { href: h, svg: ICONOS[i] }, t)));
 barraRelojes(document.getElementById('relojes'));
 // El link de invitación trae el código; se saca de la dirección apenas se usa.
-const invitacion = location.hash.match(/^#cocina=(.+)/);
-if (invitacion && !D.estado.codigo) D.entrarCocina(decodeURIComponent(invitacion[1])).then(() => { history.replaceState(null, '', location.pathname); navegar(); aviso('Entraste a la cocina'); }).catch((e) => { navegar(); aviso(e.message); });
-else { if (invitacion) history.replaceState(null, '', location.pathname); navegar(); }
+function revisarLink() {
+  const m = location.hash.match(/^#cocina=(.+)/);
+  if (!m) return false;
+  history.replaceState(null, '', '#/'); navegar(); aceptarInvitacion(decodeURIComponent(m[1]));
+  return true;
+}
+addEventListener('hashchange', (e) => { if (revisarLink()) e.stopImmediatePropagation(); }, true);
+I.alPoder(() => navegar());
+if (!revisarLink()) navegar();
 D.sincronizar();
 navigator.storage?.persist?.().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);

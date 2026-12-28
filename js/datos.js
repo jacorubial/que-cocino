@@ -37,7 +37,7 @@ async function rpc(nombre, cuerpo) {
   } catch { throw new Falla('No hay internet. Probá de nuevo en un ratito.', 0); }
   if (r.ok) return r.json();
   const m = (await r.json().catch(() => ({}))).message ?? '';
-  if (/ya hay una cocina/.test(m)) throw new Falla('Ya hay una cocina creada. Entrá con el código que tiene la otra persona.', 409);
+  if (/no quedan cocinas/.test(m)) throw new Falla('No queda lugar para otra casa en la nube. En este celular podés seguir usándola igual.', 409);
   if (/no hay mas lugar/.test(m)) throw new Falla('Se llenó el lugar compartido. Borrá recetas de internet que no uses.', 413);
   if (r.status === 404) throw new Falla('Falta preparar la base de datos (paso 1 del README).', 404);
   throw new Falla('No pude guardar en la nube.', r.status);
@@ -89,17 +89,27 @@ function conectar(codigo, r) {
   datos = { ...datos, ...r.datos }; version = r.version;
   anotar(); avisar(true); sincronizar();
 }
-export async function crearCocina() { const c = codigoNuevo(); conectar(c, await rpc('cocina_crear', { p_codigo: c })); }
-export async function entrarCocina(texto) {
-  const c = codigoProlijo(texto), r = await rpc('cocina_abrir', { p_codigo: c, p_version: 0 });
-  if (!r) throw new Falla('No encontré esa cocina. Revisá el código.', 401);
-  conectar(c, r);
+let creando;
+export const crearCocina = () => (creando ??= (async () => { const c = codigoNuevo(); conectar(c, await rpc('cocina_crear', { p_codigo: c })); })().finally(() => (creando = null)));
+// Para mostrar de quién es la heladera antes de entrar.
+export async function mirarCocina(texto) {
+  const codigo = codigoProlijo(texto), r = await rpc('cocina_abrir', { p_codigo: codigo, p_version: 0 });
+  if (!r) throw new Falla('No encontré esa heladera. Pedile el link de nuevo a quien te invitó.', 401);
+  return { gente: Object.entries(r.datos).filter(([k]) => k.startsWith('p:')).map(([k, p]) => ({ id: k.slice(2), ...p })), entrar: () => conectar(codigo, r) };
 }
-export function salirCocina() { estado.codigo = ''; pendientes = {}; version = 0; recordar('codigo', null); anotar(); avisar(true); }
+// Se va solo esta persona. Se queda con una copia; el resto sigue igual.
+export async function salirCocina(yo) {
+  const mio = datos['p:' + yo];
+  const r = await rpc('cocina_guardar', { p_codigo: estado.codigo, p_cambios: { ...pendientes, ['p:' + yo]: null } });
+  if (r?.datos) datos = r.datos;
+  datos = { ...Object.fromEntries(Object.entries(datos).filter(([k]) => !k.startsWith('p:') && k !== 'a:compartida')), ['p:' + yo]: mio };
+  estado.codigo = ''; estado.error = ''; pendientes = {}; version = 0; recordar('codigo', null); anotar(); avisar(true);
+}
 
 /* ---------- la IA ---------- */
 export async function pedir(modo, cuerpo = {}) {
-  if (!estado.codigo) throw new Falla('Para usar la IA y buscar en internet, primero creá la cocina compartida en Ajustes.', 401);
+  // La IA necesita un lugar en la nube. Si vive solo, se crea uno privado la primera vez.
+  if (!estado.codigo) await crearCocina();
   let r;
   try {
     r = await fetch(SERVIDOR, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: estado.codigo, modo, ...cuerpo }), signal: AbortSignal.timeout(110000) });
@@ -109,7 +119,7 @@ export async function pedir(modo, cuerpo = {}) {
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
     console.error(modo, r.status, d.detalle ?? '');
-    throw new Falla(r.status === 429 ? 'Se terminaron las consultas gratis de la IA por ahora. Tu heladera y las recetas guardadas siguen andando.' : r.status === 404 ? 'Falta publicar la función "cocina" (paso 2 del README).' : d.error ?? 'Algo falló en el servidor.', r.status);
+    throw new Falla(r.status === 429 ? /tope/.test(d.error) ? d.error : 'Se terminaron las consultas gratis de la IA por ahora. Tu heladera y las recetas guardadas siguen andando.' : r.status === 404 ? 'Falta publicar la función "cocina" (paso 2 del README).' : d.error ?? 'Algo falló en el servidor.', r.status);
   }
   return d;
 }
